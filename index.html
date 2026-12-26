@@ -2,626 +2,2966 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>高考数学·逆向通关地图 (概念版 v0.1)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="希的高考数学上帝视角 V1 —— 专为2027广东高考文科自学生打造的逆向通关地图，统一难度标尺，直击底层病根，精准衔接外部AI。">
+<title>希的高考数学上帝视角 · V1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E5B53'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23F6F4EE' font-family='serif'%3E%CE%A3%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #0b0e14;
-    --card: #121722;
-    --card2: #192131;
-    --card3: #0f141e;
-    --border: #243046;
-    --text: #f1f5f9;
-    --muted: #8b9bb4;
-    --red: #ef4444;
-    --amber: #f59e0b;
-    --green: #22c55e;
-    --blue: #38bdf8;
-    --purple: #a855f7;
+    --bg: #F6F4EE;
+    --bg-sub: #EFECE3;
+    --card: #FFFFFF;
+    --card-nested: #FAF8F3;
+    --card-aid: #FFFDF7;
+    --border: #E4DFD3;
+    --border-strong: #CFC8B8;
+    --ink: #1F2421;
+    --ink-2: #48504B;
+    --muted: #6C736E;
+    --accent: #1E5B53;
+    --accent-soft: #E7F2F0;
+    --accent-border: #B2D5CF;
+    --hub-bg: #EEF3FA;
+    --hub-ink: #234E82;
+    --hub-border: #C4D6EE;
+    --red-bg: #FDF1EF;
+    --red-ink: #B33A2B;
+    --red-border: #ECC5BF;
+    --amber-bg: #FEF6E4;
+    --amber-ink: #945D06;
+    --amber-border: #F0D596;
+    --green-bg: #EAF7EF;
+    --green-ink: #18683A;
+    --green-border: #B1E0C4;
+    --hard-bg: #F3EFEA;
+    --hard-ink: #7A5C43;
+    --shadow: 0 2px 10px rgba(38, 33, 24, 0.045);
+    --shadow-lg: 0 -6px 28px rgba(24, 22, 18, 0.14);
+    --nav-bg: rgba(252, 250, 245, 0.95);
+    --formula-bg: #F8F6F0;
   }
+
+  html[data-theme="dark"] {
+    --bg: #151817;
+    --bg-sub: #1D2220;
+    --card: #202624;
+    --card-nested: #1A1F1D;
+    --card-aid: #23221C;
+    --border: #303835;
+    --border-strong: #414C48;
+    --ink: #ECEAE3;
+    --ink-2: #C5C3BC;
+    --muted: #939B96;
+    --accent: #4DB3A4;
+    --accent-soft: #1B3330;
+    --accent-border: #2C5952;
+    --hub-bg: #1D2836;
+    --hub-ink: #9AC2F4;
+    --hub-border: #2F4663;
+    --red-bg: #321E1C;
+    --red-ink: #F59E94;
+    --red-border: #5E322D;
+    --amber-bg: #332915;
+    --amber-ink: #F6CC79;
+    --amber-border: #5E4A22;
+    --green-bg: #182E22;
+    --green-ink: #7EE0A6;
+    --green-border: #28573C;
+    --hard-bg: #2B2622;
+    --hard-ink: #D2B8A3;
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 -8px 30px rgba(0, 0, 0, 0.48);
+    --nav-bg: rgba(24, 28, 26, 0.96);
+    --formula-bg: #191E1C;
+  }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
   body {
-    margin: 0; padding: 12px 12px 78px;
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.45;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 12px 12px calc(82px + env(safe-area-inset-bottom, 0px));
   }
-  .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; }
-  .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-  .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-  .muted { color: var(--muted); font-size: 12px; }
 
+  .app-shell { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+  /* 通用卡片与排版 */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .row-gap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+
+  h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  h2 { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+  h3 { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+
+  /* 按钮体系（手机触控友好） */
   button {
-    border: 1px solid var(--border); background: var(--card2); color: var(--text);
-    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
-    transition: opacity .15s, border-color .15s, background .15s;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    background: var(--card-nested);
+    color: var(--ink);
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 36px;
+    transition: transform .1s ease, background .15s ease, border-color .15s ease;
   }
-  button:active { opacity: .72; }
-  button.on { background: rgba(56,189,248,0.2); border-color: var(--blue); color: #bae6fd; }
-  button.copy-btn { background: rgba(168,85,247,0.16); border-color: rgba(168,85,247,0.5); color: #e9d5ff; padding: 4px 8px; font-size: 11.5px; }
-  button.sm { padding: 4px 8px; font-size: 11.5px; }
-
-  /* 三态红黄绿灯按钮 */
-  .st-btn {
-    border-radius: 999px; padding: 3.5px 9px; font-size: 11.5px; font-weight: 700;
-    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  button:active { transform: scale(0.98); }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
   }
-  .st-0 { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.55); color: #fca5a5; }
-  .st-1 { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.6); color: #fde68a; }
-  .st-2 { background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.6); color: #86efac; }
+  html[data-theme="dark"] button.primary { color: #0D1715; font-weight: 700; }
+  button.soft-accent {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  button.soft-amber {
+    background: var(--amber-bg);
+    border-color: var(--amber-border);
+    color: var(--amber-ink);
+  }
+  button.soft-hub {
+    background: var(--hub-bg);
+    border-color: var(--hub-border);
+    color: var(--hub-ink);
+  }
+  button.sm { min-height: 32px; padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+  button.icon-btn { min-height: 34px; width: 34px; padding: 0; border-radius: 10px; flex-shrink: 0; }
 
+  /* 档位切换器 */
+  .seg-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--bg-sub);
+    padding: 4px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+  .seg-btn {
+    min-height: 36px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    border-radius: 9px;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .seg-btn span.sub { font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .seg-btn.on {
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .seg-btn.on span.sub { color: var(--accent); opacity: 0.85; }
+
+  /* 徽章与状态灯 */
   .pill {
-    font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--card2); color: var(--muted);
-    font-weight: 700; display: inline-flex; align-items: center; gap: 3px;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--bg-sub);
+    color: var(--ink-2);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    line-height: 1.4;
   }
-  .pill.basic { background: rgba(34,197,94,0.14); color: #86efac; }
-  .pill.mid { background: rgba(56,189,248,0.16); color: #7dd3fc; }
-  .pill.hard { background: rgba(239,68,68,0.18); color: #fca5a5; }
-  .pill.roi { background: rgba(245,158,11,0.18); color: #fcd34d; }
-  .pill.ready { background: rgba(34,197,94,0.22); color: #4ade80; }
+  .pill.basic { background: var(--green-bg); color: var(--green-ink); border: 1px solid var(--green-border); }
+  .pill.mid { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+  .pill.hard { background: var(--hard-bg); color: var(--hard-ink); border: 1px solid var(--border-strong); }
+  .pill.hub { background: var(--hub-bg); color: var(--hub-ink); border: 1px solid var(--hub-border); }
+  .pill.exam { background: var(--card-nested); color: var(--ink-2); border: 1px solid var(--border); font-weight: 600; }
+  .pill.warn { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-border); }
+  .pill.ready { background: var(--green-bg); color: var(--green-ink); border: 1px dashed var(--green-ink); }
 
-  .bar-track { width: 100%; height: 6px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 6px; }
-  .bar-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #22c55e); border-radius: 99px; transition: width .25s; }
+  .st-btn {
+    border-radius: 999px;
+    padding: 5px 11px;
+    min-height: 33px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .st-0 { background: var(--red-bg); border-color: var(--red-border); color: var(--red-ink); }
+  .st-1 { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-ink); }
+  .st-2 { background: var(--green-bg); border-color: var(--green-border); color: var(--green-ink); }
 
-  /* 置顶最划算底砖 */
-  .hero { background: linear-gradient(135deg, #151f33, #111622); border-color: #2f4368; }
-  .roi-item {
-    background: var(--card3); border: 1px solid var(--border); border-radius: 10px;
-    padding: 9px 11px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;
+  /* 进度条 */
+  .bar-track { width: 100%; height: 7px; background: var(--bg-sub); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s ease; }
+
+  /* 顶部下一步唯一作战指令卡 */
+  .command-card {
+    background: var(--card);
+    border: 1.5px solid var(--accent-border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .cmd-target-box {
+    margin-top: 10px;
+    background: var(--card-nested);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cmd-step-banner {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
   }
 
-  /* 模块卡片与剥洋葱抽屉 */
-  .mod-card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; }
-  .mod-head { padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
-  .mod-head:hover { background: rgba(255,255,255,0.02); }
-  .mod-body { border-top: 1px solid var(--border); padding: 10px 12px; background: #0e131d; display: flex; flex-direction: column; gap: 9px; }
+  /* 回炉与防丢轻提醒条 */
+  .notice-strip {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    color: var(--amber-ink);
+    border-radius: 13px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
 
-  .pt-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 7px; }
-  .pt-box.done { border-color: rgba(34,197,94,0.45); }
-  .tip-line { font-size: 12px; color: #cbd5e1; background: rgba(56,189,248,0.07); border-left: 3px solid var(--blue); padding: 5px 8px; border-radius: 4px; }
+  /* 视图切换与搜索栏 */
+  .toolbar-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .view-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--bg-sub);
+    padding: 4px;
+    border-radius: 11px;
+  }
+  .search-input {
+    width: 100%;
+    height: 38px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
 
-  .tree-wrap { margin-top: 4px; padding-left: 11px; border-left: 2px dashed #2d3c59; display: flex; flex-direction: column; gap: 7px; }
-  .node-box { background: var(--card2); border: 1px solid #2b3954; border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
-  .node-box.leaf { background: #101725; border-color: #26354d; }
-  .node-box.is-done { opacity: 0.72; border-color: rgba(34,197,94,0.4); }
-  .scope-txt { font-size: 11px; color: #94a3b8; }
-
-  .nav-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    background: rgba(11,14,20,0.96); backdrop-filter: blur(8px);
+  /* 阶段/模块分组抽屉 */
+  .group-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .group-head {
+    padding: 13px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    user-select: none;
+  }
+  .group-body {
     border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 12px;
+    background: var(--bg-sub);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .nav-btn { border: none; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 10px; font-size: 13px; font-weight: 700; }
-  .nav-btn.cur { background: var(--card2); color: #fff; }
-  .tab-panel { display: none; flex-direction: column; gap: 11px; }
-  .tab-panel.show { display: flex; }
 
-  .toast {
-    position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 90;
-    background: #1e293b; border: 1px solid var(--blue); color: #e0f2fe;
-    padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; display: none;
-    max-width: 90vw; text-align: center;
+  /* 知识节点卡片（手机竖屏高密度但呼吸感清晰） */
+  .node-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color .2s, box-shadow .2s;
   }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
-  th, td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { color: var(--muted); }
+  .node-card.is-green { border-color: var(--green-border); }
+  .node-card.is-yellow { border-color: var(--amber-border); }
+  .node-card.flash-focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-border);
+  }
+  .node-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .node-title { font-size: 14.5px; font-weight: 800; line-height: 1.38; color: var(--ink); }
+
+  /* 核心数学公式条（零外部依赖印刷级排版） */
+  .formula-box {
+    background: var(--formula-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 10px;
+    overflow-x: auto;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .m-tex {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em;
+    letter-spacing: 0.01em;
+  }
+  .m-tex i.mv { font-style: italic; padding: 0 0.5px; }
+  .m-tex span.mop { font-style: normal; padding: 0 2px; }
+  .m-tex span.mfn { font-style: normal; font-weight: 500; padding-right: 1px; }
+  .m-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.9em;
+    line-height: 1.15;
+  }
+  .m-frac > .mn { border-bottom: 1px solid currentColor; padding: 0 3px 1px; width: 100%; text-align: center; }
+  .m-frac > .md { padding: 1px 3px 0; width: 100%; text-align: center; }
+  .m-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 1px; }
+  .m-sqrt > .mrad { font-style: normal; font-size: 1.08em; line-height: 1; margin-right: -1px; display: inline-flex; align-items: center; }
+  .m-sqrt > .mrad-b { border-top: 1px solid currentColor; padding: 0 2px; line-height: 1.25; }
+  .m-sqrt > sup.mroot { font-size: 0.65em; margin-right: -2px; align-self: flex-start; }
+  .m-over { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 1px; }
+  .m-over > .m-otop { font-size: 0.68em; line-height: 0.75; margin-bottom: 1px; font-style: normal; }
+  .m-bar { border-top: 1px solid currentColor; padding-top: 1px; display: inline-block; line-height: 1.05; }
+  .m-supsub { display: inline-flex; flex-direction: column; vertical-align: middle; font-size: 0.72em; line-height: 1.05; margin-left: 1px; text-align: left; }
+
+  /* 考法真相 + 够用线 + 止损红线 */
+  .tip-block {
+    font-size: 12.8px;
+    color: var(--ink-2);
+    background: var(--card-nested);
+    border-radius: 9px;
+    padding: 8px 10px;
+    line-height: 1.52;
+  }
+  .scope-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.2px;
+    line-height: 1.48;
+  }
+  .scope-enough {
+    background: var(--green-bg);
+    color: var(--green-ink);
+    border-radius: 8px;
+    padding: 6px 9px;
+  }
+  .scope-stop {
+    background: var(--red-bg);
+    color: var(--red-ink);
+    border-radius: 8px;
+    padding: 6px 9px;
+  }
+
+  /* 跨模块撞车指挥牌 */
+  .hub-callout {
+    background: var(--hub-bg);
+    border: 1px solid var(--hub-border);
+    color: var(--hub-ink);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* 层层往下剥洋葱树（极简缩进不挤手机屏） */
+  .onion-tree {
+    margin-top: 4px;
+    padding-left: 9px;
+    border-left: 2.5px solid var(--accent-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .onion-node {
+    background: var(--card-nested);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .onion-node.is-green { border-color: var(--green-border); opacity: 0.9; }
+
+  /* 初中/小学急救暗格（地下室） */
+  .aid-drawer {
+    background: var(--card-aid);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .aid-item {
+    border-top: 1px solid var(--border);
+    padding-top: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.2px;
+  }
+  .aid-item:first-of-type { border-top: none; padding-top: 0; }
+
+  /* 往上推解锁面板 */
+  .unlock-box {
+    background: var(--card-nested);
+    border: 1px dashed var(--accent-border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* 动作按钮栏 */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 2px;
+  }
+
+  /* 考场沙盘与估分表 */
+  .score-meter {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metric-tile {
+    background: var(--card-nested);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .metric-val { font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+  .sandbox-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .sandbox-row {
+    background: var(--card-nested);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* 存档口令框 */
+  textarea.code-area {
+    width: 100%;
+    min-height: 76px;
+    border: 1px solid var(--border-strong);
+    background: var(--card-nested);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    resize: vertical;
+    word-break: break-all;
+  }
+
+  /* 底部固定四栏导航 */
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .bottom-nav-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    min-height: 44px;
+    padding: 4px 2px;
+    border-radius: 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+  }
+  .nav-tab .nav-ico { font-size: 15px; line-height: 1; }
+  .nav-tab.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .nav-dot {
+    position: absolute;
+    top: 4px;
+    right: 16%;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 99px;
+    background: #D97706;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-dot.show { display: inline-flex; }
+
+  .tab-view { display: none; flex-direction: column; gap: 12px; }
+  .tab-view.active { display: flex; }
+
+  /* 手机底部抽屉弹窗（防误触验货 + 定制AI指令舱） */
+  .sheet-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(15, 18, 16, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-mask.open { display: flex; }
+  .sheet-panel {
+    width: 100%;
+    max-width: 720px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border-strong);
+    margin: 0 auto 2px;
+  }
+
+  /* 顶部轻提示 Toast */
+  .toast {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+    background: #1F2421;
+    color: #F8FAF9;
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 12.8px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    max-width: 92vw;
+    text-align: center;
+    display: none;
+  }
+  html[data-theme="dark"] .toast { background: #ECF4F2; color: #121715; }
+
+  @media (max-width: 390px) {
+    body { padding-left: 9px; padding-right: 9px; }
+    .card, .command-card { padding: 12px; }
+    .group-body { padding: 8px; }
+    .node-card { padding: 10px; }
+  }
 </style>
 </head>
 <body>
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<div class="wrap">
-  <!-- 顶部标题 + 目标档位切换 -->
-  <div class="card">
-    <div class="row-between">
-      <div>
-        <strong style="font-size:16px">广东新高考数学 · 逆向通关地图</strong>
-        <span class="pill mid" style="margin-left:4px">概念版 v0.1</span>
-        <div class="muted" style="margin-top:2px">8+3+3+5 结构 · 共享底砖全站联动 · 点击红灯依次切：红未学 → 黄刚懂 → 绿真题过关</div>
-      </div>
-      <div class="row-gap" id="summaryStats"></div>
-    </div>
-    <div class="row-gap" style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border)">
-      <span class="muted" style="font-weight:700">当前只攻：</span>
-      <button class="tier-btn" data-tier="basic">只看绝对基础 (保30分)</button>
-      <button class="tier-btn on" data-tier="basic_mid">基础 + 中档 (稳拿110+)</button>
-      <button class="tier-btn" data-tier="all">全开含压轴 (冲135+)</button>
-    </div>
-    <div id="tierNote" class="muted" style="margin-top:6px"></div>
-  </div>
-
-  <!-- 分页 1：通关地图 -->
-  <section id="tab-map" class="tab-panel show">
-    <!-- 置顶：今天最划算先补哪 3 块底砖 -->
-    <div class="card hero">
-      <div class="row-between">
-        <div>
-          <strong style="font-size:14.5px">今天最划算先补这 3 块底砖</strong>
-          <div class="muted">自动从当前目标里挑出「最底层 + 还没点绿 + 管着最多考点」的万能砖</div>
+<main class="app-shell">
+  <!-- 顶部主控台：标题 + 夜间护眼开关 + 统一难度标尺档位 -->
+  <header class="card">
+    <div class="row-between" style="flex-wrap:nowrap;align-items:flex-start">
+      <div style="flex:1;min-width:0">
+        <div class="row-gap">
+          <h1>希的高考数学上帝视角</h1>
+          <span class="pill mid">正式版 V1</span>
         </div>
-        <span class="pill roi">先打地基最省时</span>
+        <div class="muted" style="margin-top:3px">2027广东高考（新课标I卷·文理同卷）· 统一难度尺 · 剥到底层病根</div>
       </div>
-      <div id="topRoiWrap"></div>
+      <button id="themeToggleBtn" class="icon-btn" title="切换护眼日间/夜间模式" aria-label="切换日间或夜间配色">🌙</button>
     </div>
 
-    <!-- 10 大模块列表 -->
-    <div id="modulesWrap" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="seg-bar" role="tablist" aria-label="目标难度档位">
+      <button class="seg-btn" data-tier="basic" id="tier-basic">
+        <span>只抓绝对基础</span>
+        <span class="sub">破冰保 50+</span>
+      </button>
+      <button class="seg-btn on" data-tier="basic_mid" id="tier-basic_mid">
+        <span>基础 + 中档</span>
+        <span class="sub">稳拿 105–115</span>
+      </button>
+      <button class="seg-btn" data-tier="all" id="tier-all">
+        <span>全卷鸟瞰</span>
+        <span class="sub">含压轴 150</span>
+      </button>
+    </div>
+
+    <div class="row-between" style="margin-top:10px">
+      <div id="headerStats" class="row-gap"></div>
+      <span id="headerScoreEst" class="pill basic"></span>
+    </div>
+    <div class="bar-track" style="margin-top:7px"><div id="headerProgressBar" class="bar-fill" style="width:0%"></div></div>
+    <div id="tierBannerNote" class="muted" style="margin-top:6px;font-size:12px"></div>
+  </header>
+
+  <!-- 分页 1：作战地图（唯一指令 + 回炉雷达 + 四阶闯关 / 10大模块） -->
+  <section id="view-map" class="tab-view active" aria-label="作战地图">
+    <div id="reviewAlertWrap"></div>
+    <div id="backupAlertWrap"></div>
+
+    <!-- 此刻唯一最优指令 -->
+    <div class="command-card" id="nextCommandCard"></div>
+
+    <!-- 视图切换（四阶抢分闯关 vs 10大模块全景）+ 快速搜病根 -->
+    <div class="toolbar-box">
+      <div class="view-switch">
+        <button class="seg-btn on" data-mapmode="stages" id="mode-stages">🪜 按四阶抢分顺序啃（推荐）</button>
+        <button class="seg-btn" data-mapmode="modules" id="mode-modules">🗺️ 按10大模块查全景</button>
+      </div>
+      <input id="searchInput" class="search-input" type="search" placeholder="🔍 搜卡壳词：如 切线、离心率、通分、法向量、中位数、26年T4…">
+    </div>
+
+    <div id="mapContentWrap" style="display:flex;flex-direction:column;gap:11px"></div>
   </section>
 
-  <!-- 分页 2：全站共享底砖库 -->
-  <section id="tab-bricks" class="tab-panel">
+  <!-- 分页 2：地基与跨模块枢纽总库 -->
+  <section id="view-bricks" class="tab-view" aria-label="地基与枢纽总库">
     <div class="card">
-      <strong style="font-size:15px">全站共享底砖库（每块砖只有一张身份证）</strong>
-      <div class="muted" style="margin-top:3px">在这里点亮一块绿灯，所有用到它的中档题模块会瞬间同步变绿。按「当前目标里管着多少个考点」从高到低排好。</div>
-      <div id="allBricksWrap" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
+      <h2>🧱 全站单身份证地基 & 跨模块枢纽总库</h2>
+      <div class="muted" style="margin-top:4px">
+        全站每个底层知识点只有唯一身份证：在任意模块点绿，所有用到它的考题瞬间同步变绿。按「支援全卷考点数」从高到低排列，点开底砖可掀开<b>🩹 初/小急救暗格</b>。
+      </div>
+      <div class="view-switch" style="margin-top:10px">
+        <button class="seg-btn on" data-brickfilter="all" id="bf-all">全部基石（底砖+枢纽）</button>
+        <button class="seg-btn" data-brickfilter="brick" id="bf-brick">只看12块纯地基砖</button>
+      </div>
+    </div>
+    <div id="bricksListWrap" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <!-- 分页 3：考场沙盘（19题逐题取舍纪律 + 2024-2026广东真题校准） -->
+  <section id="view-sandbox" class="tab-view" aria-label="考场沙盘">
+    <div class="card">
+      <h2>🎯 你的实时考场实力估分沙盘</h2>
+      <div class="muted" style="margin-top:3px">基于你当前已点亮 🟢稳拿 与 🟡刚听懂 的真实节点权重（严格对齐 2024–2026 新课标I卷 150 分结构）动态推算：</div>
+      <div id="sandboxMeterWrap" class="score-meter"></div>
+    </div>
+
+    <div class="card">
+      <h2>⏱️ 广东新课标I卷 19 题逐题抢分 & 弃题铁律</h2>
+      <div class="muted" style="margin-top:4px">
+        2024–2026 三年真卷铁律：<b>选填后半段（T8/T10/T11/T14）可能极难，大题前四题（T15–T18前半）反而温和回归课本！</b>选填任何一题卡壳超 2 分钟立刻跳过去保大题。
+      </div>
+      <div id="examSlotsWrap" class="sandbox-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>📅 2024–2026 广东真卷（新课标I卷）大题真实轮换实录</h2>
+      <div class="muted" style="margin-top:4px">打破旧指南“按题号死押模块”的误区——前 3 道大题（43分）是中档轮换池，第 19 题只捡第(1)问 4 分即撤：</div>
+      <div id="realPapersHistoryWrap" class="sandbox-list"></div>
     </div>
   </section>
 
-  <!-- 分页 3：考场沙盘 & 进度备份 -->
-  <section id="tab-sandbox" class="tab-panel">
+  <!-- 分页 4：防丢存档 & 外部AI偏好 -->
+  <section id="view-backup" class="tab-view" aria-label="防丢存档">
     <div class="card">
-      <strong style="font-size:15px">考场实战沙盘（8+3+3+5 解答题占位与取舍）</strong>
-      <table>
-        <tr><th>题号</th><th>固定模块</th><th>难度与策略</th></tr>
-        <tr><td><b>第15题</b></td><td>三角 / 数列</td><td><span class="pill mid">绝对中档</span> 又快又准，必须满分</td></tr>
-        <tr><td><b>第16题</b></td><td>立体几何</td><td><span class="pill mid">绝对中档</span> 建系算坐标极度细心，法向量别算错</td></tr>
-        <tr><td><b>第17题</b></td><td>概率与统计</td><td><span class="pill mid">绝对中档</span> 阅读量大，第一问送分，稳拿前两问</td></tr>
-        <tr><td><b>第18题</b></td><td>解析几何</td><td><span class="pill mid">中档</span>+<span class="pill hard">压轴</span> 稳拿第一问+第二问联立，后半看时间</td></tr>
-        <tr><td><b>第19题</b></td><td>新定义 / 导数</td><td><span class="pill hard">绝对压轴</span> 第一问尽量拿，后两问随缘</td></tr>
-      </table>
-      <div class="muted" style="margin-top:8px">
-        分数梯队：绝对基础（25–30分，极速零失误） · 绝对中档（70–75分，全卷命脉） · 绝对压轴（35–45分，拿第一问不留白）。
+      <h2>🔐 一行存档口令码（手机防清缓存神器）</h2>
+      <div class="muted" style="margin-top:4px">
+        手机下载文件容易找不到。点下方「一键复制存档口令」，把短短一串码发到微信<b>文件传输助手</b>或手机<b>备忘录</b>里；万一浏览器清了缓存，粘贴回来 1 秒无损恢复全部红黄绿灯和保鲜日期！
+      </div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+        <textarea id="passcodeBox" class="code-area" placeholder="点击下方生成并复制你的最新存档口令，或在此粘贴旧口令恢复…"></textarea>
+        <div class="row-gap">
+          <button id="copyPasscodeBtn" class="primary">📋 生成并复制存档口令</button>
+          <button id="restorePasscodeBtn" class="soft-accent">📥 粘贴口令恢复进度</button>
+          <button id="copyUrlSaveBtn" class="sm">🔗 复制带进度书签链接</button>
+        </div>
+        <div id="backupMetaNote" class="muted" style="font-size:12px"></div>
       </div>
     </div>
 
     <div class="card">
-      <strong style="font-size:15px">进度存档与备份（防清缓存丢绿灯）</strong>
-      <div class="muted" style="margin:4px 0 10px">你的红/黄/绿灯进度会自动保存在当前浏览器，建议每周点一次备份存个小文件。</div>
-      <div class="row-gap">
-        <button id="exportBtn" class="on">导出进度备份 (JSON)</button>
-        <button id="importBtn">恢复备份文件</button>
-        <button id="resetBtn" style="color:#fca5a5;border-color:rgba(239,68,68,0.5)">清空全部进度</button>
-        <input id="importFile" type="file" accept=".json" style="display:none">
+      <h2>📂 传统文件备份 & 进度管理</h2>
+      <div class="muted" style="margin-top:4px">本页已自动开启双重本地存储（LocalStorage + IndexedDB 持久化保护）。你也可以导出 <b>.json</b> 文件留底。</div>
+      <div class="row-gap" style="margin-top:10px">
+        <button id="exportJsonBtn" class="soft-accent">📄 导出 JSON 备份文件</button>
+        <button id="importJsonBtn">📂 导入恢复 JSON 文件</button>
+        <button id="resetAllBtn" style="color:var(--red-ink);border-color:var(--red-border);background:var(--red-bg)">🗑️ 清空全部进度</button>
+        <input id="importFileInput" type="file" accept=".json" style="display:none">
       </div>
     </div>
-  </section>
-</div>
 
-<nav class="nav-bar">
-  <button class="nav-btn cur" data-tab="map">通关地图</button>
-  <button class="nav-btn" data-tab="bricks">共享底砖库</button>
-  <button class="nav-btn" data-tab="sandbox">考场沙盘/备份</button>
+    <div class="card">
+      <h2>🤖 外部 AI 家教衔接补充说明（可选）</h2>
+      <div class="muted" style="margin-top:4px">每次点「📖 AI教我 / 📝 盲测考我 / 🔄 回炉抽查」时，网页会自动附带你的广东文科自学生背景、该点够用线与禁讲黑名单、以及未点绿的前置底砖。你也可以在下面写一句自己的习惯要求，会自动拼进所有提问里：</div>
+      <input id="customAiPrefInput" class="search-input" style="margin-top:8px" type="text" placeholder="例如：讲解每步别跳步，多用具体数字举例，语气像耐心的学姐…">
+    </div>
+  </section>
+</main>
+
+<!-- 底部固定四栏导航 -->
+<nav class="bottom-nav" aria-label="主导航">
+  <div class="bottom-nav-inner">
+    <button class="nav-tab active" data-tab="map" id="nav-map">
+      <span class="nav-ico">🧭</span>
+      <span>作战地图</span>
+      <span id="reviewBadgeDot" class="nav-dot"></span>
+    </button>
+    <button class="nav-tab" data-tab="bricks" id="nav-bricks">
+      <span class="nav-ico">🧱</span>
+      <span>地基总库</span>
+    </button>
+    <button class="nav-tab" data-tab="sandbox" id="nav-sandbox">
+      <span class="nav-ico">🎯</span>
+      <span>考场沙盘</span>
+    </button>
+    <button class="nav-tab" data-tab="backup" id="nav-backup">
+      <span class="nav-ico">💾</span>
+      <span>防丢存档</span>
+      <span id="backupBadgeDot" class="nav-dot">!</span>
+    </button>
+  </div>
 </nav>
 
+<!-- 底部抽屉弹窗（状态验货把关 / AI追问定制） -->
+<div id="sheetMask" class="sheet-mask" role="dialog" aria-modal="true">
+  <div id="sheetPanel" class="sheet-panel"></div>
+</div>
 <script>
 (() => {
-  /* ==================== 1. 全站共享知识点（唯一身份证：中间招式 + 最底层砖块） ==================== */
-  const NODES = {
-    // --- 最底层砖块（不再往下拆，直击初中/高一地基）---
-    b_alg:        { name: '含字母式子通分、移项与提取公因式', scope: '够用标准：合并同类项、分数通分、拆括号变号不出错，不搞竞赛因式分解' },
-    b_quad:       { name: '一元二次方程求根与因式分解', scope: '够用标准：熟练用十字相乘、求根公式和判别式 Δ 判断根的个数' },
-    b_parabola:   { name: '二次函数配方法、顶点与开口草图', scope: '够用标准：会配方找对称轴和最值，能随手画出开口朝向看区间正负' },
-    b_ineq:       { name: '一元二次 / 分式 / 绝对值不等式解集', scope: '够用标准：大于取两边、小于夹中间，分式不等式记得移项通分且分母不为0' },
-    b_set_axis:   { name: '数轴画区间与集合交并补', scope: '够用标准：空心/实心端点不看错，补集先看清全集范围' },
-    b_complex:    { name: '虚数 i²=-1 与分母实数化', scope: '够用标准：除法上下同乘共轭复数，分清实部与虚部（虚部不带 i）' },
-    b_vec:        { name: '平面向量加减与坐标基本运算', scope: '够用标准：终点减起点、平行(交叉乘相等)、垂直(点乘为0)' },
-    b_trig_base:  { name: '特殊角三角值、象限符号与平方/商数关系', scope: '够用标准：背熟 0°/30°/45°/60°/90°，牢记 sin²+cos²=1 和象限正负口诀' },
-    b_plane_geo:  { name: '初中平面几何（勾股 / 相似 / 特殊直角三角形）', scope: '够用标准：找垂直、算边长、认出30°/45°/60°三角形比例，不搞偏门辅助线' },
-    b_seq_base:   { name: '等差 / 等比通项与前 n 项和基本公式', scope: '够用标准：背死 4 个核心公式，等比求和永远先看公比 q 是否等于 1' },
-    b_space_coord:{ name: '空间找点坐标与解三元法向量方程', scope: '够用标准：能准确定出长方体/棱锥各点坐标，会给法向量令一个未知数为 1 快速求解' },
-    b_count_base: { name: '分类加法与分步乘法计数原理', scope: '够用标准：分清“一步做完用加、分几步做完用乘”，会算基础 A/C 组合数' },
-    b_stat_read:  { name: '图表读数、均值与方差基础公式', scope: '够用标准：直方图面积=频率（高是频率/组距），会按公式算平均数和方差' },
-    b_line_dist:  { name: '直线斜率、方程、中点与点到直线距离', scope: '够用标准：点斜式设直线记得讨论斜率不存在，熟记点到直线距离公式' },
-    b_vieta:      { name: '韦达定理（两根和、两根积与 Δ>0）', scope: '够用标准：套公式不漏负号，先验 Δ>0 保证有交点' },
-    b_exp_log:    { name: '指对幂运算法则与函数定义域', scope: '够用标准：真数>0、分母≠0、偶次根号≥0，熟记对数加减乘除变形' },
-    b_deriv_rule: { name: '基本求导公式与四则 / 复合求导', scope: '够用标准：背熟幂/指/对/三角求导，分式和复合函数求导别漏内层导数' },
+  /* ==================== 1. 零外部依赖·印刷级数学公式排版引擎（断网/弱网永不乱码） ==================== */
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-    // --- 中间层招式（点开还能继续剥到上面的底层砖块）---
-    m_amgm:       { name: '基本不等式“一正二定三相等”与“1”的代换', scope: '够用标准：会凑定值、乘“1”展开，最后必须验证等号能不能取到', deps: ['b_alg', 'b_ineq'] },
-    m_vec_dot:    { name: '数量积转化（坐标法 / 基底法 / 投影几何法）', scope: '够用标准：有直角优先建系用坐标，无直角选已知模和夹角的两向量做基底', deps: ['b_vec', 'b_trig_base', 'b_plane_geo'] },
-    m_trig_trans: { name: '和差角、二倍角与辅助角合一', scope: '够用标准：降幂扩角化成 A sin(ωx+φ) 形式，中档题 90% 靠这一招', deps: ['b_trig_base', 'b_alg'] },
-    m_sine_cosine:{ name: '正余弦定理边角互化与面积公式', scope: '够用标准：见到边角混合式统一化角或化边，求最值常配合基本不等式', deps: ['b_trig_base', 'b_plane_geo', 'b_alg'] },
-    m_seq_rec:    { name: '递推求通项（累加法 / 累乘法 / 构造新等比）', scope: '够用标准：识别 a_{n+1}=pa_n+q 等 3 种常见题型，不碰超纲不动点法', deps: ['b_seq_base', 'b_alg'] },
-    m_seq_sum:    { name: '错位相减法与裂项相消套路', scope: '够用标准：差×比用错位相减（务必数清中间等比项数），分式乘法拆两项相消', deps: ['b_seq_base', 'b_alg'] },
-    m_solid_ball: { name: '常规外接球找球心模型（墙角 / 汉堡 / 补长方体）', scope: '够用标准：掌握直棱柱和侧棱垂直底面的棱锥公式，能把球心半径用勾股算出来', deps: ['b_plane_geo', 'b_alg'] },
-    m_space_vec:  { name: '空间建系求法向量与线面角 / 二面角', scope: '够用标准：第16题保命招——先证垂直再建系，算完法向量务必代回原方程验算', deps: ['b_plane_geo', 'b_space_coord', 'b_vec', 'b_alg'] },
-    m_prob_cond:  { name: '条件概率与全概率公式（画树状图拆路径）', scope: '够用标准：用树状图把前一步所有可能分支画清楚，再相乘相加', deps: ['b_count_base', 'b_stat_read'] },
-    m_rv_dist:    { name: '离散随机变量分布列、期望与方差', scope: '够用标准：先列全所有取值、验概率和等于 1，再套公式算期望', deps: ['b_count_base', 'b_stat_read', 'b_alg'] },
-    m_conic_eq:   { name: '圆锥曲线定义与 a, b, c 离心率互求', scope: '够用标准：分清椭圆 a²=b²+c² 与双曲线 c²=a²+b²，焦点位置看分母大小/正负', deps: ['b_line_dist', 'b_quad', 'b_alg'] },
-    m_conic_vieta:{ name: '直线与曲线联立消元 + 韦达整体代换', scope: '够用标准：化简成标准一元二次方程，把弦长/向量/斜率都写成 x1+x2 和 x1x2', deps: ['b_alg', 'b_quad', 'b_vieta', 'b_line_dist'] },
-    m_func_prop:  { name: '函数奇偶、周期、对称性翻译与画草图', scope: '够用标准：背熟 f(a+x)=f(a-x) 等对称/周期翻译表，画草图比硬算快十倍', deps: ['b_parabola', 'b_exp_log', 'b_alg'] },
-    m_deriv_mono: { name: '求导后通分因式分解并列表判单调极值', scope: '够用标准：先写定义域→求导→通分分解找零点→画正负箭头表，分类讨论只练简单含参', deps: ['b_deriv_rule', 'b_alg', 'b_quad', 'b_ineq', 'b_exp_log'] },
-
-    // --- 压轴进阶招式（仅全开模式展示）---
-    m_hard_solid: { name: '动态截面作图与动点建系转化函数最值', scope: '压轴方向：利用平行交线找截面，或设参数把动点距离写成二次函数', deps: ['m_space_vec', 'b_parabola'] },
-    m_hard_conic: { name: '非对称韦达、定点定值与切点弦转化', scope: '压轴方向：用两根和积消掉单边项，目标先确保能拿大题前一半步骤分', deps: ['m_conic_vieta', 'b_alg'] },
-    m_hard_deriv: { name: '导数同构、极值点偏移与隐零点放缩', scope: '压轴方向：熟记 e^x≥x+1 和 lnx≤x-1 常见放缩，先确保稳拿第一问', deps: ['m_deriv_mono', 'b_exp_log'] },
-    m_hard_new:   { name: '新定义现场翻译与枚举找规律推理', scope: '压轴方向：先代入 n=1,2,3 读懂规则拿第一问，后两问看考场剩余时间', deps: ['b_seq_base', 'b_count_base', 'b_alg'] }
+  const SYM_MAP = {
+    pi: 'π', theta: 'θ', omega: 'ω', varphi: 'φ', phi: 'φ', alpha: 'α', beta: 'β', gamma: 'γ',
+    Delta: 'Δ', sigma: 'σ', mu: 'μ', chi: 'χ', lambda: 'λ', Omega: 'Ω',
+    sum: '∑', prod: '∏', langle: '⟨', rangle: '⟩', sim: '∼', leftrightarrow: '↔',
+    pm: '±', mp: '∓', cdot: '·', times: '×', div: '÷',
+    le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', equiv: '≡',
+    in: '∈', notin: '∉', cap: '∩', cup: '∪', subseteq: '⊆', subset: '⊂', complement: '∁', empty: '∅', varnothing: '∅',
+    forall: '∀', exists: '∃', Rightarrow: '⇒', Leftrightarrow: '⇔', iff: '⇔', to: '→', rightarrow: '→',
+    perp: '⊥', parallel: '∥', nparallel: '∦', triangle: '△', angle: '∠', infty: '∞', circ: '°',
+    ldots: '…', cdots: '⋯', mid: '|'
   };
+  const FN_SET = new Set(['sin', 'cos', 'tan', 'cot', 'arcsin', 'arccos', 'arctan', 'ln', 'log', 'min', 'max', 'lim']);
+  const BB_MAP = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
 
-  /* ==================== 2. 广东新高考数学 10 大模块（严格对齐你的 27 年指南） ==================== */
-  const MODULES = [
+  function readArg(s, i) {
+    while (i < s.length && s[i] === ' ') i++;
+    if (i >= s.length) return ['', i];
+    if (s[i] === '{') {
+      let depth = 1, j = i + 1;
+      while (j < s.length && depth > 0) {
+        if (s[j] === '\\' && j + 1 < s.length) { j += 2; continue; }
+        if (s[j] === '{') depth++;
+        else if (s[j] === '}') depth--;
+        j++;
+      }
+      return [s.slice(i + 1, j - 1), j];
+    }
+    if (s[i] === '\\') {
+      let j = i + 1;
+      if (j < s.length && !/[a-zA-Z]/.test(s[j])) return [s.slice(i, j + 1), j + 1];
+      while (j < s.length && /[a-zA-Z]/.test(s[j])) j++;
+      return [s.slice(i, j), j];
+    }
+    return [s[i], i + 1];
+  }
+
+  function parseMath(src) {
+    const s = String(src || '');
+    let i = 0, out = '';
+    while (i < s.length) {
+      if (s[i] === ' ') { i++; continue; }
+      let atom = '';
+
+      if (s[i] === '\\') {
+        let j = i + 1;
+        if (j < s.length && !/[a-zA-Z]/.test(s[j])) {
+          const ch = s[j];
+          if (ch === '{' || ch === '}') atom = esc(ch);
+          else if (ch === '|') atom = '‖';
+          else if (ch === ',' || ch === ';') atom = '&thinsp;';
+          else atom = esc(ch);
+          i = j + 1;
+        } else {
+          while (j < s.length && /[a-zA-Z]/.test(s[j])) j++;
+          const cmd = s.slice(i + 1, j);
+          i = j;
+          if (cmd === 'frac' || cmd === 'dfrac') {
+            let num, den;
+            [num, i] = readArg(s, i);
+            [den, i] = readArg(s, i);
+            atom = `<span class="m-frac"><span class="mn">${parseMath(num)}</span><span class="md">${parseMath(den)}</span></span>`;
+          } else if (cmd === 'sqrt') {
+            while (i < s.length && s[i] === ' ') i++;
+            let rootHtml = '';
+            if (s[i] === '[') {
+              const closeIdx = s.indexOf(']', i + 1);
+              if (closeIdx !== -1) {
+                rootHtml = `<sup class="mroot">${parseMath(s.slice(i + 1, closeIdx))}</sup>`;
+                i = closeIdx + 1;
+              }
+            }
+            let body;
+            [body, i] = readArg(s, i);
+            atom = `<span class="m-sqrt">${rootHtml}<span class="mrad">√</span><span class="mrad-b">${parseMath(body)}</span></span>`;
+          } else if (cmd === 'vec' || cmd === 'overrightarrow' || cmd === 'boldsymbol') {
+            let body;
+            [body, i] = readArg(s, i);
+            atom = cmd === 'boldsymbol'
+              ? `<b><i class="mv">${parseMath(body)}</i></b>`
+              : `<span class="m-over"><span class="m-otop">→</span><span>${parseMath(body)}</span></span>`;
+          } else if (cmd === 'xrightarrow') {
+            let body;
+            [body, i] = readArg(s, i);
+            atom = `<span class="m-over" style="margin:0 4px"><span style="font-size:0.72em;line-height:1">${parseMath(body)}</span><span>⟶</span></span>`;
+          } else if (cmd === 'bar' || cmd === 'overline') {
+            let body;
+            [body, i] = readArg(s, i);
+            atom = `<span class="m-bar">${parseMath(body)}</span>`;
+          } else if (cmd === 'hat') {
+            let body;
+            [body, i] = readArg(s, i);
+            atom = `<span class="m-over"><span class="m-otop">^</span><span>${parseMath(body)}</span></span>`;
+          } else if (cmd === 'text') {
+            let body;
+            [body, i] = readArg(s, i);
+            atom = `<span style="font-style:normal;font-family:sans-serif;font-size:0.92em">${esc(body)}</span>`;
+          } else if (cmd === 'mathbb') {
+            let body;
+            [body, i] = readArg(s, i);
+            atom = `<b>${esc(BB_MAP[body] || body)}</b>`;
+          } else if (cmd === 'quad') {
+            atom = '&emsp;';
+          } else if (cmd === 'left' || cmd === 'right') {
+            continue;
+          } else if (FN_SET.has(cmd)) {
+            atom = `<span class="mfn">${cmd}</span>`;
+          } else if (SYM_MAP[cmd]) {
+            const sym = SYM_MAP[cmd];
+            const isRel = '±∓·×÷≤≥≠≈≡∼∈∉∩∪⊆⊂⇒⇔→↔⊥∥∦'.includes(sym);
+            atom = isRel ? `<span class="mop">${sym}</span>` : sym;
+          } else {
+            atom = esc(cmd);
+          }
+        }
+      } else if (s[i] === '{') {
+        let inner;
+        [inner, i] = readArg(s, i);
+        atom = parseMath(inner);
+      } else if (s[i] === '^' || s[i] === '_') {
+        atom = '';
+      } else {
+        const ch = s[i++];
+        if (/[a-zA-Z]/.test(ch)) atom = `<i class="mv">${ch}</i>`;
+        else if (ch === '-') atom = `<span class="mop">−</span>`;
+        else if (ch === '+' || ch === '=' || ch === '<' || ch === '>') atom = `<span class="mop">${esc(ch)}</span>`;
+        else if (ch === '\'') atom = `′`;
+        else if (ch === ',') atom = `, `;
+        else atom = esc(ch);
+      }
+
+      // 处理紧随其后的上下标（支持同时拥有上标与下标对齐）
+      let sub = null, sup = null;
+      while (i < s.length) {
+        let k = i;
+        while (k < s.length && s[k] === ' ') k++;
+        if (s[k] === '_' && sub === null) {
+          [sub, i] = readArg(s, k + 1);
+        } else if (s[k] === '^' && sup === null) {
+          [sup, i] = readArg(s, k + 1);
+        } else break;
+      }
+
+      out += atom;
+      if (sub !== null && sup !== null) {
+        out += `<span class="m-supsub"><span>${parseMath(sup)}</span><span>${parseMath(sub)}</span></span>`;
+      } else if (sup !== null) {
+        if (sup === '\\circ' || sup === '°') out += '°';
+        else out += `<sup>${parseMath(sup)}</sup>`;
+      } else if (sub !== null) {
+        out += `<sub>${parseMath(sub)}</sub>`;
+      }
+    }
+    return out;
+  }
+
+  const tex = expr => `<span class="m-tex">${parseMath(expr)}</span>`;
+  // 将普通中文段落中的 $...$ 转为印刷级数学公式，并渲染 **加粗** 与 `行内高亮`
+  function fmt(str) {
+    if (!str) return '';
+    return String(str).split(/(\$[^$]+\$)/g).map(seg => {
+      if (seg.startsWith('$') && seg.endsWith('$') && seg.length > 2) {
+        return tex(seg.slice(1, -1));
+      }
+      return esc(seg)
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+        .replace(/`([^`]+)`/g, '<b style="font-family:ui-monospace,monospace;background:var(--bg-sub);padding:1px 4px;border-radius:4px">$1</b>');
+    }).join('');
+  }
+
+  /* ==================== 2. 四阶闯关主线 & 10大模块元数据 ==================== */
+  const STAGES = [
     {
-      id: 'mod1', num: 1, group: '送分起步模块', name: '集合、常用逻辑与不等式',
-      slot: '选择第1–2题及第6–7题 · 5–10分',
-      points: [
-        { id: 'p1_1', tier: 'basic', name: '集合交并补 / 充要条件 / 全称特称命题', tip: '送分题：先解不等式定出集合范围，再画数轴找交并补；“小推大”判充要。', deps: ['b_set_axis', 'b_ineq'] },
-        { id: 'p1_2', tier: 'basic', name: '一元二次不等式解法', tip: '换汤不换药：画开口草图、求两根，立刻定出解集区间。', deps: ['b_quad', 'b_parabola', 'b_ineq'] },
-        { id: 'p1_3', tier: 'mid',   name: '基本不等式（“1”的代换 / 和定积最大）', tip: '常考套路：给一个定值等式求分式最值，直接乘“1”展开凑倒数。', deps: ['m_amgm'] }
-      ]
+      id: 1,
+      badge: '第 1 阶 · 极速破冰',
+      name: '短平快送分区（最快见效 · 稳拿约 50 分）',
+      desc: '底砖少、套路死、学完立刻能在真卷上兑现分数！包括复数、中位数/正态、集合数轴、向量坐标、切线方程、圆锥曲线标准方程离心率、柱锥体积与平行垂直。零基础必须从这一阶开火。'
     },
     {
-      id: 'mod2', num: 2, group: '送分起步模块', name: '复数',
-      slot: '选择前3题以内 · 5分',
-      points: [
-        { id: 'p2_1', tier: 'basic', name: '复数四则运算、共轭与几何意义（模长/象限）', tip: '白给 5 分：遇除法立刻上下乘共轭复数化简成 a+bi，再看模长和象限。', deps: ['b_complex', 'b_alg'] }
-      ]
+      id: 2,
+      badge: '第 2 阶 · 稳盘抢分',
+      name: '中档主干与前三道大题（冲刺 80–90 分）',
+      desc: '攻克广东卷第 15–17 题中档轮换池的核心招式：解三角形、数列通项与求和、古典概型与条件概率分布列、基本不等式、分段函数、直线与圆。'
     },
     {
-      id: 'mod3', num: 3, group: '送分起步模块', name: '平面向量',
-      slot: '选择或填空 · 5–10分',
-      points: [
-        { id: 'p3_1', tier: 'basic', name: '坐标运算、纯数量积、平行垂直与投影向量', tip: '直接套坐标公式即可秒杀，投影向量别忘除以被投影向量的模。', deps: ['b_vec', 'b_trig_base'] },
-        { id: 'p3_2', tier: 'mid',   name: '数量积最值与向量共线定理综合', tip: '图形规整就建系算坐标转化为二次函数；不规则就选基底或用极化恒等式。', deps: ['m_vec_dot', 'b_parabola'] }
-      ]
+      id: 3,
+      badge: '第 3 阶 · 硬核决胜',
+      name: '中档硬骨头 + 压轴第1问白捡分（稳拿 105–115 分）',
+      desc: '把文科优势彻底拉开的胜负手：立体几何建系算坐标与法向量、外接球常规模型、函数奇偶周期对称草图、导数列表判单调极值、圆锥曲线联立韦达步骤分，以及第19题第(1)问白捡4分术。'
     },
     {
-      id: 'mod4', num: 4, group: '中档核心模块', name: '三角函数与解三角形',
-      slot: '选填 + 解答第15题 · 15–22分',
-      points: [
-        { id: 'p4_1', tier: 'basic', name: '诱导公式、周期对称轴与图像平移', tip: '口诀“奇变偶不变”，图像平移牢记只动 x（左加右减要提系数 ω）。', deps: ['b_trig_base', 'b_alg'] },
-        { id: 'p4_2', tier: 'mid',   name: '三角恒等变换（合一变形）', tip: '目标就一个：把乱七八糟的式子统一化成 A sin(ωx+φ) 再求单调/最值。', deps: ['m_trig_trans'] },
-        { id: 'p4_3', tier: 'mid',   name: '正余弦定理综合应用与面积公式', tip: '第15题核心：边角混合先边化角或角化边，求周长面积最值常接基本不等式。', deps: ['m_sine_cosine', 'm_trig_trans', 'm_amgm'] }
-      ]
-    },
-    {
-      id: 'mod5', num: 5, group: '中档核心模块', name: '数列',
-      slot: '选填 + 解答第15题 · 15–20分',
-      points: [
-        { id: 'p5_1', tier: 'basic', name: '等差 / 等比基本量计算与前 n 项和性质', tip: '全化成首项 a1 和公差 d / 公比 q 解二元方程，稳拿基础分。', deps: ['b_seq_base', 'b_alg'] },
-        { id: 'p5_2', tier: 'mid',   name: '递推求通项', tip: '看到 S_n 与 a_n 混在一起，第一反应就是两式相减消 S_n（别忘验 n=1）。', deps: ['m_seq_rec'] },
-        { id: 'p5_3', tier: 'mid',   name: '错位相减法与裂项相消求和', tip: '第15题常客：等差×等比直接错位相减，分式相乘拆两项正负抵消。', deps: ['m_seq_sum'] }
-      ]
-    },
-    {
-      id: 'mod6', num: 6, group: '中档核心模块', name: '立体几何',
-      slot: '选填 + 解答第16题 · 15–22分',
-      points: [
-        { id: 'p6_1', tier: 'mid',  name: '表面积体积计算与常规外接球模型', tip: '多面体优先尝试“补成长方体”或用勾股定律找球心高。', deps: ['m_solid_ball'] },
-        { id: 'p6_2', tier: 'mid',  name: '空间向量建系求线面角 / 二面角（解答必考）', tip: '第16题必拿满分：第一问证垂直送分，第二问建系算坐标、法向量务必验算。', deps: ['m_space_vec'] },
-        { id: 'p6_3', tier: 'hard', name: '动态截面、动点轨迹与复杂内外接球', tip: '多选第11题常客：目标 110+ 可先跳过，冲高分再练。', deps: ['m_hard_solid', 'm_solid_ball'] }
-      ]
-    },
-    {
-      id: 'mod7', num: 7, group: '中档核心模块', name: '概率与统计（含排列组合）',
-      slot: '选填 + 解答第17题 · 15–22分',
-      points: [
-        { id: 'p7_1', tier: 'basic', name: '古典概型、频率分布直方图与正态分布', tip: '直方图看面积算中位数/平均数；正态分布直接靠对称性和 3σ 原则秒杀。', deps: ['b_stat_read', 'b_count_base'] },
-        { id: 'p7_2', tier: 'mid',   name: '排列组合与二项式定理', tip: '记住“先选后排、捆绑相邻、插空不相邻”；二项式紧盯通项公式。', deps: ['b_count_base', 'b_alg'] },
-        { id: 'p7_3', tier: 'mid',   name: '条件概率、全概率与离散随机变量期望方差', tip: '第17题主力：读清故事背景画树状图，算完分布列先验概率和=1。', deps: ['m_prob_cond', 'm_rv_dist'] },
-        { id: 'p7_4', tier: 'mid',   name: '独立性检验与线性回归方程（r / 残差分析）', tip: '纯套公式+细心计算：题目通常给公式，重点是不算错加减乘除。', deps: ['b_stat_read', 'b_alg'] }
-      ]
-    },
-    {
-      id: 'mod8', num: 8, group: '深水区跨界模块', name: '解析几何（圆锥曲线）',
-      slot: '选填 + 大题第18/19题 · 22–27分',
-      points: [
-        { id: 'p8_1', tier: 'mid',  name: '标准方程、离心率与简单中点弦（点差法）', tip: '大题第一问送分！遇中点弦直接两式相减（点差法）出斜率关系。', deps: ['m_conic_eq'] },
-        { id: 'p8_2', tier: 'mid',  name: '弦长公式与常规韦达定理代入', tip: '第18题保底命脉：设直线→联立消元→写 Δ>0 和韦达→代入弦长/条件拿大半步骤分。', deps: ['m_conic_vieta', 'm_conic_eq'] },
-        { id: 'p8_3', tier: 'hard', name: '非对称韦达、定点定值、斜率和积与切点弦', tip: '压轴拉分区：基础和中档稳了再来啃。', deps: ['m_hard_conic'] }
-      ]
-    },
-    {
-      id: 'mod9', num: 9, group: '深水区跨界模块', name: '函数与导数',
-      slot: '选填 + 大题第18/19题 · 22–27分',
-      points: [
-        { id: 'p9_1', tier: 'mid',  name: '函数基本性质综合（奇偶 / 周期 / 对称）', tip: '单选多选高频中档：把抽象等式翻译成对称轴和周期，画出草图直接读答案。', deps: ['m_func_prop'] },
-        { id: 'p9_2', tier: 'mid',  name: '切线方程、求单调区间、极值最值与简单零点', tip: '导数大题第一问与中档核心：先看定义域，求导后分解因式列表看增减。', deps: ['m_deriv_mono', 'b_line_dist'] },
-        { id: 'p9_3', tier: 'hard', name: '导数同构、极值点偏移、零点差与复杂放缩', tip: '压轴拉分区：目标 110+ 可战略放弃后两问。', deps: ['m_hard_deriv'] }
-      ]
-    },
-    {
-      id: 'mod10', num: 10, group: '深水区跨界模块', name: '新定义与创新综合',
-      slot: '多选第11 + 填空第14 + 第19大题 · 15–20分',
-      points: [
-        { id: 'p10_1', tier: 'hard', name: '现场新概念、跨模块推理与初等数论思想', tip: '绝对压轴：2027 大概率回归第 19 题，基础中档不稳先藏起来不内耗。', deps: ['m_hard_new'] }
-      ]
+      id: 4,
+      badge: '第 4 阶 · 压轴封印',
+      name: '深水压轴放弃区（约 34 分 · 战略舍弃不内耗）',
+      desc: '选填尾题与第 18/19 题后半段的高难度拉分区。在「基础+中档」主模式下自动隐藏，保护你的时间和心态，绝不在此浪费宝贵复习精力。'
     }
   ];
 
-  /* ==================== 3. 状态管理与核心图谱算法 ==================== */
-  const LS_KEY = 'math_map_concept_v01';
-  const loadState = () => { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch { return {}; } };
-  let state = loadState(); // { [id]: 0 | 1 | 2 }  0=红未学, 1=黄刚懂, 2=绿过关
-  let activeTier = 'basic_mid';
-  const openMods = new Set(['mod5']); // 首次打开默认展开数列，一眼看懂效果
-  const openPts  = new Set(['p5_3']);
-  const openNodes = new Set();
+  const MODULES = [
+    { id: 'mod1', num: 1, group: '起步基石', name: '集合、常用逻辑与不等式', slot: '选填1–2题 + 全卷不等式工具 · 5–10分' },
+    { id: 'mod2', num: 2, group: '起步基石', name: '复数', slot: '单选前3题或第9题简单多选 · 5–6分' },
+    { id: 'mod3', num: 3, group: '起步基石', name: '平面向量', slot: '单选/填空必考1题 + 空间/解几工具 · 5–8分' },
+    { id: 'mod4', num: 4, group: '中档主干', name: '三角函数与解三角形', slot: '选填1–2题 + 解答15/16题轮换 · 15–22分' },
+    { id: 'mod5', num: 5, group: '中档主干', name: '数列', slot: '选填1–2题 + 解答15/16题轮换 · 10–20分' },
+    { id: 'mod6', num: 6, group: '中档主干', name: '立体几何', slot: '选填1–2题 + 解答15/16/17题必考 · 18–22分' },
+    { id: 'mod7', num: 7, group: '中档主干', name: '概率与统计（含排列组合）', slot: '选填1–2题 + 解答15/17题主力 · 16–23分' },
+    { id: 'mod8', num: 8, group: '跨界拆解', name: '解析几何（直线、圆与圆锥曲线）', slot: '选填2–3题 + 解答16/18题必考 · 20–27分' },
+    { id: 'mod9', num: 9, group: '跨界拆解', name: '函数与导数', slot: '选填2–3题 + 解答18/19题常客 · 20–27分' },
+    { id: 'mod10', num: 10, group: '跨界拆解', name: '新定义与压轴抢分策略', slot: '选填尾题 + 第19大题（只取第1问4分） · 4–17分' }
+  ];
+  const MOD_MAP = Object.fromEntries(MODULES.map(m => [m.id, m]));
 
-  const $ = id => document.getElementById(id);
-  const getSt = id => state[id] || 0;
-  function saveState() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {} }
-  function toast(msg) {
-    const el = $('toast'); el.textContent = msg; el.style.display = 'block';
-    clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
-  }
-  function cycleStatus(id) {
-    state[id] = (getSt(id) + 1) % 3;
-    saveState();
-    renderAll();
-  }
-  const stLabel = s => s === 2 ? '🟢 真题过关' : (s === 1 ? '🟡 刚听懂' : '🔴 未学会');
-  const tierLabel = t => t === 'basic' ? ['基础', 'basic'] : (t === 'mid' ? ['中档', 'mid'] : ['压轴', 'hard']);
+  /* ==================== 3. 全站唯一身份证知识图谱（DAG 有向无环图） ====================
+   * kind:
+   *  - 'brick' : 12块高中/初高衔接纯地基砖（附带 🩹 初/小急救暗格，不单独出大题但托起全卷）
+   *  - 'hub'   : 10个 🔗 跨模块枢纽（本身在某模块第一层直考拿分，同时又是其他模块的底层垫脚石！）
+   *  - 'point' : 24个终端实战考点（按同一把尺子标定 basic / mid / hard，总直考分值精确对齐 150 分）
+   * ==================================================================================== */
+  const GRAPH = {
+    /* -------------------- A. 12 块纯地基砖（含按需掀开的初/小急救包） -------------------- */
+    b_alg: {
+      id: 'b_alg', kind: 'brick', name: '含字母整式分式变形（移项、通分、提取公因式）',
+      formula: '\\frac{A}{B} \\pm \\frac{C}{D} = \\frac{AD \\pm BC}{BD}, \\quad ab + ac = a(b+c)',
+      tip: '高中所有计算题的空气和水：导数求导后通分、数列裂项、复数化简、圆锥曲线消元全靠它不出错。',
+      enough: '能把两个带字母的分式通分合并、拆括号变号不漏项、把公共因子提出来即可。',
+      stop: '见到三元轮换对称因式分解、高次多项式大除法竞赛技巧直接跳过。',
+      verify: '独立通分合并 $\\frac{2}{x} - \\frac{1}{x-1}$ 与提取公因式 $(x-1)e^x + 2(x-1)$ 符号零失误。',
+      deps: [],
+      aid: [
+        { tag: '小学', title: '异分母分数通分法则', expr: '\\frac{1}{3} - \\frac{1}{4} = \\frac{4 - 3}{12} = \\frac{1}{12}', note: '字母和数字一模一样：先找公分母相乘，分子整体乘对方分母（记得给多项式分子套括号！）。' },
+        { tag: '初中', title: '负号拆括号全员变号', expr: '-(2x - 3y + 1) = -2x + 3y - 1', note: '括号前是减号，拆开时里面每一项都要反号，只变第一项不变后面是第一大丢分坑。' },
+        { tag: '初中', title: '平方差与完全平方公式', expr: 'a^2 - b^2 = (a-b)(a+b), \\quad (a \\pm b)^2 = a^2 \\pm 2ab + b^2', note: '完全平方展开千万别漏掉中间的 $\\pm 2ab$！' },
+        { tag: '初中', title: '分式约分铁律', expr: '\\frac{2x + 4}{2} = \\frac{2(x+2)}{2} = x + 2', note: '上下有加减号连着时严禁单约某一项，必须先提公因式变成纯乘积才能约分。' }
+      ]
+    },
 
-  function isPointVisible(pt) {
-    if (activeTier === 'basic') return pt.tier === 'basic';
-    if (activeTier === 'basic_mid') return pt.tier === 'basic' || pt.tier === 'mid';
+    b_quad: {
+      id: 'b_quad', kind: 'brick', name: '一元二次方程求根、十字相乘与判别式 Δ',
+      formula: 'ax^2+bx+c=0 \\Rightarrow \\Delta = b^2-4ac, \\quad x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}',
+      tip: '解不等式找端点、导数找极值零点、直线与圆锥曲线看有几个交点，第一步全是它。',
+      enough: '简单整数系数会十字相乘，15秒看不出来立刻套求根公式，熟记 $\\Delta > 0$ 两根、$\\Delta = 0$ 一根、$\\Delta < 0$ 无实根。',
+      stop: '不碰整数根数论构造、高次方程盛金公式。',
+      verify: '30秒内用十字相乘解出 $2x^2 - 5x - 3 = 0$，并用求根公式解出 $x^2 - 2x - 1 = 0$。',
+      deps: [],
+      aid: [
+        { tag: '初中', title: '十字相乘口诀', expr: 'x^2 - 5x + 6 = (x - 2)(x - 3)', note: '尾项 $+6$ 拆成 $(-2)\\times(-3)$，相加正好凑出中间一次项系数 $-5$。' },
+        { tag: '初中', title: '二次根式化简', expr: '\\sqrt{12} = \\sqrt{4 \\times 3} = 2\\sqrt{3}, \\quad \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}', note: '根号里藏着平方数要提出来；分母有根号就上下同乘这个根号消掉它。' }
+      ]
+    },
+
+    b_parabola: {
+      id: 'b_parabola', kind: 'brick', name: '二次函数开口、对称轴、配方法与区间最值草图',
+      formula: 'y = ax^2+bx+c \\Rightarrow \\text{对称轴 } x = -\\frac{b}{2a}',
+      tip: '不用画精准坐标网格！只要看 $a$ 正负定开口朝向、标出对称轴竖线，区间哪头高哪头低一眼看穿。',
+      enough: '会配方、会算对称轴 $x = -\\frac{b}{2a}$，会在闭区间 $[m,n]$ 上结合对称轴位置找最大值和最小值。',
+      stop: '见到“含参动轴+动区间分4~5类讨论”的偏难模拟题直接跳过，高考中档只考定轴或极简讨论。',
+      verify: '画出 $y = -x^2 + 4x - 1$ 草图，独立算出它在区间 $[0, 3]$ 上的最大值与最小值。',
+      deps: [],
+      aid: [
+        { tag: '初中', title: '开口方向决定碗口', expr: 'a > 0 \\text{ 开口朝上有谷底}, \\quad a < 0 \\text{ 开口朝下有山顶}', note: '离对称轴越远，碗壁越高（$a>0$ 时）或越矮（$a<0$ 时）。' },
+        { tag: '初中', title: '配方法固定动作', expr: 'x^2 - 6x + 5 = (x - 3)^2 - 9 + 5 = (x - 3)^2 - 4', note: '加上“一次项系数一半的平方”，紧接着再减掉同样的值保持相等。' }
+      ]
+    },
+
+    b_vieta: {
+      id: 'b_vieta', kind: 'brick', name: '韦达定理（两根之和、两根之积与两根差换算）',
+      formula: 'x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 x_2 = \\frac{c}{a}, \\quad |x_1 - x_2| = \\sqrt{(x_1+x_2)^2 - 4x_1 x_2}',
+      tip: '第 18 题解析几何“设而不求”的灵魂零件：根本不用把恶心的根号交点解出来，整体代换两根和与积。',
+      enough: '两根和负号绝不漏写，用之前永远先写 $\\Delta > 0$，能默写 $|x_1-x_2|$ 用和积表示的变形。',
+      stop: '不背三次方程韦达定理；非对称韦达强行配凑归压轴，放弃即可。',
+      verify: '不解根，已知 $2x^2 - 6x + 1 = 0$ 两根为 $x_1, x_2$，独立算出 $x_1+x_2$、$x_1 x_2$ 和 $|x_1-x_2|$。',
+      deps: ['b_quad'],
+      aid: [
+        { tag: '初中', title: '正负号防错口诀', expr: 'x_1 + x_2 = -\\frac{b}{a} \\text{（有负号）}, \\quad x_1 x_2 = \\frac{c}{a} \\text{（无负号）}', note: '当二次项系数 $a \\ne 1$ 时千万别忘除以 $a$！' },
+        { tag: '初中', title: '平方和与差方换算', expr: 'x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1 x_2', note: '把平方和、两根差全部换成 $(x_1+x_2)$ 和 $x_1 x_2$ 两个积木。' }
+      ]
+    },
+
+    b_axis_abs: {
+      id: 'b_axis_abs', kind: 'brick', name: '数轴区间表示、不等式变号与基础绝对值',
+      formula: '|x - a| < c \\Leftrightarrow -c < x - a < c \\quad (c > 0)',
+      tip: '集合交并补和解不等式的防呆工具：把范围画在一条横线数轴上，重叠处是交集，盖住的全部是并集。',
+      enough: '分清小括号 $()$ 空心不含端点、中括号 $[]$ 实心含端点；牢记不等式乘除负数必须掉头。',
+      stop: '不碰含三个绝对值相加的折线极值、含绝对值三角不等式放缩证明。',
+      verify: '在草稿纸画数轴写出 $(-1, 3] \\cap [2, 5)$ 的区间，并解出 $|2x - 1| \\le 3$。',
+      deps: [],
+      aid: [
+        { tag: '小学', title: '不等式乘除负数必转向', expr: '-3x \\ge 6 \\Rightarrow x \\le -2', note: '两边同时乘或除以负数，大于号变小于号、小于号变大于号！加减负数不变向。' },
+        { tag: '初中', title: '空心圈与实心点', expr: '(a, b] \\Leftrightarrow a < x \\le b', note: '检验端点能不能取等号时，直接把那个数字代进原题看合不合法。' },
+        { tag: '初中', title: '绝对值去帽子口诀', expr: '|A| < c \\Rightarrow -c < A < c; \\quad |A| > c \\Rightarrow A > c \\text{ 或 } A < -c', note: '小于夹中间，大于取两边。' }
+      ]
+    },
+
+    b_complex_i: {
+      id: 'b_complex_i', kind: 'brick', name: '虚数单位 i² = -1 与分母实数化动作',
+      formula: 'i^2 = -1, \\quad \\frac{1}{a+bi} = \\frac{a-bi}{(a+bi)(a-bi)} = \\frac{a-bi}{a^2+b^2}',
+      tip: '复数题唯一的新规矩就是 $i^2 = -1$，其余加减乘除跟初中整式一模一样。',
+      enough: '会算 $i$ 的乘方（$i^2=-1, i^3=-i, i^4=1$），看见分母有 $i$ 立刻上下同乘共轭复数 $a-bi$。',
+      stop: '不学复数三角表示、欧拉公式、复平面旋转轨迹难题。',
+      verify: '独立把 $\\frac{2+i}{1-2i}$ 化简成 $a+bi$ 标准式，并说出它的实部与虚部。',
+      deps: [],
+      aid: [
+        { tag: '初中', title: '平方差消分母虚数', expr: '(1 - 2i)(1 + 2i) = 1^2 - (2i)^2 = 1 - (-4) = 5', note: '因为 $i^2 = -1$，所以 $(a+bi)(a-bi)$ 算出来永远是正实数 $a^2 + b^2$！' },
+        { tag: '初中', title: '复平面点与模长（勾股）', expr: 'z = a + bi \\leftrightarrow (a, b), \\quad |z| = \\sqrt{a^2 + b^2}', note: '注意虚部指的是 $b$ 这个纯实数，千万别把 $i$ 带进去（25年T1专考这个细节；26年T9考 $|3+2i|=\\sqrt{13}\\ne 5$）！' }
+      ]
+    },
+
+    b_trig_val: {
+      id: 'b_trig_val', kind: 'brick', name: '弧度制、特殊角三角值与同角平方/商数关系',
+      formula: '\\sin^2\\alpha + \\cos^2\\alpha = 1, \\quad \\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}',
+      tip: '三角和向量、立体几何求夹角的通用字典。特殊角记不牢，第 3 题和第 15 题直接寸步难行。',
+      enough: '秒背 $0, \\frac{\\pi}{6}, \\frac{\\pi}{4}, \\frac{\\pi}{3}, \\frac{\\pi}{2}, \\pi$ 的正余弦正切值；会用 $\\sin^2+\\cos^2=1$ 知一求二（看象限定正负）。',
+      stop: '不背余切 $\\cot$、正割余割、$15^\\circ/18^\\circ$ 偏门死值。',
+      verify: '30秒默写出 $\\frac{\\pi}{6}, \\frac{\\pi}{4}, \\frac{\\pi}{3}$ 的 $\\sin,\\cos,\\tan$ 值；已知 $\\alpha \\in (\\frac{\\pi}{2}, \\pi)$ 且 $\\sin\\alpha = \\frac{3}{5}$，算出 $\\cos\\alpha$ 和 $\\tan\\alpha$。',
+      deps: [],
+      aid: [
+        { tag: '初中', title: '直角三角形边比定义', expr: '\\sin = \\frac{\\text{对边}}{\\text{斜边}}, \\quad \\cos = \\frac{\\text{邻边}}{\\text{斜边}}, \\quad \\tan = \\frac{\\text{对边}}{\\text{邻边}}', note: '画一个 $30^\\circ$ 和 $45^\\circ$ 直角三角形，忘了随时现场1秒推出来。' },
+        { tag: '衔接', title: '弧度就是把 π 当 180°', expr: '\\pi = 180^\\circ \\Rightarrow \\frac{\\pi}{6}=30^\\circ, \\; \\frac{\\pi}{4}=45^\\circ, \\; \\frac{\\pi}{3}=60^\\circ, \\; \\frac{\\pi}{2}=90^\\circ', note: '遇到陌生弧度如 $\\frac{7\\pi}{6}$，直接把 $\\pi$ 换成 $180^\\circ$ 口算得 $210^\\circ$！' },
+        { tag: '衔接', title: '四个象限正负号口诀', expr: '\\text{一全正，二正弦(sin+)，三正切(tan+)，四余弦(cos+)}', note: '开方求 $\\sin$ 或 $\\cos$ 时必须先看角在第几象限决定正负号。' }
+      ]
+    },
+
+    b_plane_geo: {
+      id: 'b_plane_geo', kind: 'brick', name: '初中平面几何核心零件（勾股、中位线、三线合一、垂径定理）',
+      formula: 'a^2 + b^2 = c^2, \\quad \\text{弦长 } L = 2\\sqrt{r^2 - d^2}',
+      tip: '立体几何证平行垂直、解三角形看图形、圆求弦长，剥到底全在用这 4 个初中零件。',
+      enough: '熟用勾股定理、三角形中位线、平行四边形对边平行相等、等腰三角形底边中线垂直底边、圆心到弦距离勾股算半弦长。',
+      stop: '严禁去刷初中奥数几何辅助线、四点共圆偏题、梅涅劳斯定理。',
+      verify: '说出三角形两边中点连线有什么性质；已知圆半径 $r=5$、圆心到直线距离 $d=3$，口算出弦长。',
+      deps: [],
+      aid: [
+        { tag: '初中', title: '两组黄金直角三角形比例', expr: '30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ \\Rightarrow 1 : \\sqrt{3} : 2; \\quad 45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ \\Rightarrow 1 : 1 : \\sqrt{2}', note: '立体几何算边长和高时直接按比例秒写，省去列勾股方程。' },
+        { tag: '初中', title: '中位线与平行四边形（立几第1问神器）', expr: 'D, E \\text{ 为 } AB, AC \\text{ 中点} \\Rightarrow DE \\parallel BC \\text{ 且 } DE = \\frac{1}{2}BC', note: '2026年广东真卷第15题第(1)问证线面平行，核心就是取中点凑平行四边形！' },
+        { tag: '初中', title: '等腰三线合一与勾股逆定理', expr: 'AB = AC, \\; D \\text{ 为 } BC \\text{ 中点} \\Rightarrow AD \\perp BC', note: '24年T17由 $1, \\sqrt{3}, 2$ 认出直角、25年T9正三棱柱取中点出垂直，全靠这一招。' }
+      ]
+    },
+
+    b_line_eq: {
+      id: 'b_line_eq', kind: 'brick', name: '直线斜率、点斜式方程、中点与点到直线距离公式',
+      formula: 'k = \\frac{y_2-y_1}{x_2-x_1}, \\quad y - y_0 = k(x - x_0), \\quad d = \\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}',
+      tip: '切线方程的最后一步、直线与圆的位置关系、圆锥曲线设动直线算面积，全靠这组公式。',
+      enough: '能快速写出过一点的直线方程，套点到直线距离公式前记得先把直线移项化成 $Ax+By+C=0$。',
+      stop: '不搞复杂直线系束方程、角平分线到角公式。',
+      verify: '写出过点 $(1, 5)$ 且斜率为 $13$ 的直线方程（26年T4）；算出原点 $(0, -2)$ 到直线 $\\sqrt{3}x - y + 2 = 0$ 的距离（25年T7）。',
+      deps: ['b_alg'],
+      aid: [
+        { tag: '初中', title: '中点坐标与两点距离公式', expr: 'M\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right), \\quad |AB| = \\sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}', note: '26年T5求两抛物线焦点距离直接套两点距离勾股即得。' },
+        { tag: '衔接', title: '平行与垂直的斜率口诀', expr: 'l_1 \\parallel l_2 \\Rightarrow k_1 = k_2; \\quad l_1 \\perp l_2 \\Rightarrow k_1 \\cdot k_2 = -1', note: '设直线 $y = kx + m$ 前，顺手看一眼竖直线 $x = x_0$（斜率不存在）合不合题意。' }
+      ]
+    },
+
+    b_exp_log: {
+      id: 'b_exp_log', kind: 'brick', name: '指数、对数、根式幂运算法则与基本函数定义域/草图',
+      formula: 'a^m a^n = a^{m+n}, \\quad \\ln(MN) = \\ln M + \\ln N, \\quad \\ln x^k = k\\ln x \\; (x>0)',
+      tip: '函数与导数、二项式化简的底层语法。求导题凡是有 $\\ln x$，第一行不写定义域 $x > 0$ 整道题直接掉坑！',
+      enough: '会把根式和分式幂写成 $x^k$，熟记 $e^x$（恒正单增）和 $\\ln x$（$x>0$ 单增，过 $(1,0)$）的草图与对数拆合。',
+      stop: '不刷繁琐换底公式连环套算题。',
+      verify: '化简 $x \\cdot \\frac{1}{\\sqrt{x}}$ 为幂形式；说出 $f(x) = \\ln\\frac{x}{2-x}$ 的定义域（24年T18）及 $e^0, \\ln 1, \\ln e$ 的值。',
+      deps: [],
+      aid: [
+        { tag: '初中', title: '负指数与分数指数幂（求导前必转）', expr: 'x^{-1} = \\frac{1}{x}, \\quad x^{\\frac{1}{2}} = \\sqrt{x}, \\quad x^{-\\frac{1}{2}} = \\frac{1}{\\sqrt{x}}', note: '求导前先把根号和分母幂改写成 $x^n$，直接套一个幂函数求导公式就搞定！' },
+        { tag: '高中地基', title: '三大定义域铁律', expr: '\\text{① 分母 } \\ne 0 \\quad \\text{② 偶次根号内 } \\ge 0 \\quad \\text{③ 对数真数 } > 0', note: '遇到函数题手还没动，先把这三条检查一遍定好 $x$ 的活动地盘。' }
+      ]
+    },
+
+    b_space_coord: {
+      id: 'b_space_coord', kind: 'brick', name: '空间直角坐标系写点坐标 & 法向量方程零失误求解',
+      formula: '\\vec{n}\\cdot\\vec{a} = 0, \\; \\vec{n}\\cdot\\vec{b} = 0 \\xrightarrow{\\text{令一维}=1} \\vec{n} = (x, y, z)',
+      tip: '立体几何大题后半问是纯体力算术分！只要点坐标不写错、法向量代回验算 5 秒，文科生照样稳拿满分。',
+      enough: '能以墙角互相垂直的三条线建系标出各顶点/中点坐标，列两个点乘等于 0 的方程求法向量并验算。',
+      stop: '如果叉乘口诀总记反中间负号，直接不用叉乘，老老实实列方程令 $z=1$ 解，慢15秒但100%稳。',
+      verify: '已知平面内两向量 $\\vec{a}=(0, 2, -2)$、$\\vec{b}=(-1, 1, 0)$，独立算出该平面的一个法向量 $\\vec{n}$ 并代回点乘验算为 0。',
+      deps: ['b_alg', 'b_plane_geo'],
+      aid: [
+        { tag: '初中', title: '三元两个方程怎么解？赋特值！', expr: '2y - 2z = 0 \\text{ 且 } -x + y = 0 \\xrightarrow{\\text{令 } z=1} y=1, x=1 \\Rightarrow \\vec{n}=(1,1,1)', note: '法向量长度无所谓，挑最好算的一个未知数令它等于 $1$（若算出分数再同乘分母化整）。' },
+        { tag: '衔接', title: '空间中点坐标公式', expr: 'M\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}, \\frac{z_1+z_2}{2}\\right)', note: '26年T15棱柱取两条棱中点 $D, E$，直接两端点坐标相加除以 2 即得！' }
+      ]
+    },
+
+    b_comb_calc: {
+      id: 'b_comb_calc', kind: 'brick', name: '树状图穷举、排列数 A 与组合数 C 手算',
+      formula: 'A_n^m = n(n-1)\\cdots(n-m+1), \\quad C_n^m = \\frac{A_n^m}{m!} = C_n^{n-m}',
+      tip: '概率题的算盘：挑出来还要排先后座位用 $A$；只是抓一把出来不分先后用 $C$；总数不到 15 种直接画树枝列举最稳！',
+      enough: '熟练手算 $C_n^m$（如 $C_6^2=15, C_4^1=4$），知道 $0! = 1, C_n^0 = 1$。',
+      stop: '不背组合恒等式求和变形。',
+      verify: '口算出 $C_6^2, C_7^5, A_4^2$ 的数值，并说清“从5人选2人当正副班长”和“选2人去扫地”分别用 $A$ 还是 $C$。',
+      deps: [],
+      aid: [
+        { tag: '小学', title: '按字典序/树状图不重不漏列举', expr: '(1,2),(1,3),(1,4),(2,3),(2,4),(3,4) \\Rightarrow \\text{共 6 种}', note: '永远保持“后一个数比前一个大”的顺序往下列，绝不会数重或漏掉（24年T14/T19(1)直接靠列举拿分）。' }
+      ]
+    },
+
+    /* -------------------- B. 模块 1 ~ 模块 5 考点与跨模块枢纽 -------------------- */
+    h_quad_ineq: {
+      id: 'h_quad_ineq', kind: 'hub', modId: 'mod1', stage: 1, tier: 'basic', scoreEst: 2,
+      name: '一元二次不等式与分式不等式解法',
+      exams: ['集合必配地基', '24年T6助攻', '26年T19(1)助攻'],
+      formula: 'ax^2+bx+c > 0 \\; (a>0) \\Rightarrow \\text{大于取两边，小于夹中间；}\\frac{f(x)}{g(x)} \\ge 0 \\Leftrightarrow f(x)g(x) \\ge 0 \\text{ 且 } g(x) \\ne 0',
+      tip: '本家在模块1，却是集合、导数求单调区间、圆锥曲线 $\\Delta > 0$ 的通用钥匙：先把二次项系数变正，求两根画草图秒写区间。',
+      enough: '熟练解数字系数和极简含参（两根大小一眼分清）的二次不等式；分式不等式移项通分转成整式相乘（分母绝不为0）。',
+      stop: '见到含两个参数且判别式和根大小要分四五种情况讨论的怪题直接划走。',
+      verify: '独立解出 $-x^2 + 2x + 3 > 0$ 和 $\\frac{x-1}{x+2} \\le 1$（注意移项通分，严禁直接去分母！）。',
+      deps: ['b_quad', 'b_parabola', 'b_axis_abs', 'b_alg']
+    },
+
+    h_set_op: {
+      id: 'h_set_op', kind: 'hub', modId: 'mod1', stage: 1, tier: 'basic', scoreEst: 5,
+      name: '集合交并补、充要条件与全称/特称命题',
+      exams: ['24年T1 (5分)', '25年T2 (5分)', '26年T3 (5分)'],
+      formula: 'A \\cap B \\text{（公共重叠）}, \\quad A \\cup B \\text{（合并全盖）}, \\quad \\complement_U A \\text{（全集里挖掉A）}, \\quad \\text{小范围} \\Rightarrow \\text{大范围}',
+      tip: '每年开卷必送 5 分！注意 26年T3 新风向：把特殊角三角值塞进集合里算交集；充要条件永远画范围用“小推大（小是大的充分不必要）”。',
+      enough: '会列举有限集、画数轴求区间交并补；会给 $\\forall / \\exists$ 命题写否定（改量词+否结论）；会用“小推大”判充要。',
+      stop: '不碰容斥原理三集合复杂计数竞赛题、集合新定义压轴证明（那是第19题后两问的事）。',
+      verify: '做对 25年T2（小于9的正整数补集个数）与 26年T3（算出三个特殊三角值后求 $A \\cap B$）。',
+      deps: ['h_quad_ineq', 'b_axis_abs']
+    },
+
+    h_amgm: {
+      id: 'h_amgm', kind: 'hub', modId: 'mod1', stage: 2, tier: 'mid', scoreEst: 2,
+      name: '基本不等式（和积定值与“1”的代换）',
+      exams: ['26年T18(2)求正切最值', '解三角形最值常客'],
+      formula: 'a + b \\ge 2\\sqrt{ab} \\; (a,b>0, \\text{ 当且仅当 } a=b \\text{ 取等})',
+      tip: '跨界助攻王！单考之外，解三角形求面积/周长最值、26年椭圆大题求 $\\tan\\angle PQR$ 最小值全靠它收尾。固定套路：凑乘积定值或乘“1”展开。',
+      enough: '牢记“一正、二定、三相等”，掌握配凑定值与已知 $mx+ny=1$ 求 $\\frac{1}{x}+\\frac{1}{y}$ 的“乘1展开法”。',
+      stop: '见到三元均值不等式、柯西不等式、权方和不等式炫技直接跳过。',
+      verify: '已知 $x, y > 0$ 且 $x + 2y = 1$，独立用“1的代换”求出 $\\frac{2}{x} + \\frac{1}{y}$ 的最小值并验证取等条件。',
+      deps: ['b_alg', 'h_quad_ineq']
+    },
+
+    p_complex: {
+      id: 'p_complex', kind: 'point', modId: 'mod2', stage: 1, tier: 'basic', scoreEst: 5,
+      name: '复数四则运算、共轭、模长与实虚部/象限',
+      exams: ['24年T2 (5分)', '25年T1 (5分)', '26年T9多选 (6分)'],
+      formula: 'z = a+bi \\Rightarrow \\bar{z} = a-bi, \\quad |z| = \\sqrt{a^2+b^2}, \\quad z \\in \\mathbb{R} \\Leftrightarrow b = 0',
+      tip: '全卷性价比第一名！学半小时稳拿 5–6 分。不管题目怎么绕，一律先乘共轭把 $z$ 化成 $a+bi$，再看实部 $a$、虚部 $b$（不带 $i$！）和模 $\\sqrt{a^2+b^2}$。',
+      enough: '会加减乘除化简成 $a+bi$，判断共轭、模长（别忘开根号！26年T9专设 $|3+2i|=5$ 假选项）、平方与是否为实数。',
+      stop: '不碰复数三角形式、复数轨迹圆最值偏题。',
+      verify: '脱稿全对 26年T9多选（$z=3+2i$ 的共轭、模、$z^2$ 及 $\\frac{z+3}{z-i}$ 是否为实数）拿满 6 分。',
+      deps: ['b_complex_i', 'b_alg']
+    },
+
+    h_vec_coord: {
+      id: 'h_vec_coord', kind: 'hub', modId: 'mod3', stage: 1, tier: 'basic', scoreEst: 5,
+      name: '平面向量线性运算、基底唯一性、坐标平行垂直与投影',
+      exams: ['24年T3 (5分)', '25年T6 (5分)', '26年T2 (5分)'],
+      formula: '\\vec{a}\\parallel\\vec{b} \\Leftrightarrow x_1 y_2 - x_2 y_1 = 0; \\quad \\vec{a}\\perp\\vec{b} \\Leftrightarrow x_1 x_2 + y_1 y_2 = 0',
+      tip: '连续三年必送 5 分：24年考垂直点乘为 0，25年考帆船风速向量加减，26年考不共线基底对应系数相等。同时它是立体几何建系的直接底砖！',
+      enough: '会首尾相接加减向量、不共线基底系数一一对应、坐标算模长/点乘/平行/垂直，以及投影向量公式 $\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b}$。',
+      stop: '不背三角形四心（垂心内心旁心）奔奔驰定理偏怪向量结论。',
+      verify: '独立秒杀 24年T3（$\\vec{b}\\perp(\\vec{b}-4\\vec{a})$ 求 $x$）与 26年T2（$2\\vec{a}+y\\vec{b}=x\\vec{a}-3\\vec{b}$ 求 $x,y$）。',
+      deps: ['b_plane_geo', 'b_alg', 'b_trig_val']
+    },
+
+    p_vec_max: {
+      id: 'p_vec_max', kind: 'point', modId: 'mod3', stage: 3, tier: 'mid', scoreEst: 2,
+      name: '向量数量积转化与最值（建系坐标法优先）',
+      exams: ['选填中档轮考'],
+      formula: '\\vec{a}\\cdot\\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = x_1 x_2 + y_1 y_2',
+      tip: '凡是给矩形、直角三角形、等腰三角形、圆里的向量求数量积或最值：第一反应直接建直角坐标系标点坐标，变成二次函数秒出，彻底告别辅助线！',
+      enough: '规则图形一律建系转化为坐标函数求最值；无直角图形选两条已知长度和夹角的边作基底展开。',
+      stop: '见到复杂极化恒等式嵌套动圆轨迹压轴小题直接跳过。',
+      verify: '在边长为 2 的正方形 $ABCD$ 中，$E$ 为 $BC$ 动点，用建系坐标法算出 $\\overrightarrow{AE}\\cdot\\overrightarrow{BD}$ 的范围。',
+      deps: ['h_vec_coord', 'b_parabola']
+    },
+
+    h_trig_induce: {
+      id: 'h_trig_induce', kind: 'hub', modId: 'mod4', stage: 1, tier: 'basic', scoreEst: 4,
+      name: '诱导公式、周期对称、图像平移与五点草图（含 tan）',
+      exams: ['24年T7 (5分)', '25年T4 (5分)', '26年T3融合'],
+      formula: 'T = \\frac{2\\pi}{|\\omega|} \\; (\\tan \\text{ 为 } \\frac{\\pi}{|\\omega|}), \\quad \\text{奇变偶不变，符号看象限}',
+      tip: '记住两处高频细节：① 平移只针对单个 $x$（$y=\\sin(2x)$ 右移 $\\frac{\\pi}{6}$ 必须写成 $\\sin[2(x-\\frac{\\pi}{6})]$）；② 别漏背 $\\tan x$ 对称中心是 $(\\frac{k\\pi}{2}, 0)$（25年T4直接考）！',
+      enough: '会用诱导公式化任意角（26年T3），会求 $\\sin/\\cos/\\tan$ 的周期、对称轴/对称中心、单调区间，会画1~3个周期草图数交点（24年T7）。',
+      stop: '不碰反三角函数 $\\arcsin$、复杂绝对值三角嵌套周期压轴。',
+      verify: '独立算出 $\\sin\\frac{7\\pi}{6}, \\cos\\frac{5\\pi}{3}, \\tan\\frac{5\\pi}{4}$ 的值，并做出 25年T4（$y=2\\tan(x-\\frac{\\pi}{3})$ 对称中心最小正数 $a$）。',
+      deps: ['b_trig_val', 'b_alg']
+    },
+
+    p_trig_trans: {
+      id: 'p_trig_trans', kind: 'point', modId: 'mod4', stage: 2, tier: 'mid', scoreEst: 3,
+      name: '三角恒等变换（和差角、二倍角、辅助角合一）',
+      exams: ['24年T4 (5分)', '26年T13 (5分)'],
+      formula: '\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha, \\quad \\cos 2\\alpha = 2\\cos^2\\alpha - 1 = 1 - 2\\sin^2\\alpha, \\quad a\\sin x + b\\cos x = \\sqrt{a^2+b^2}\\sin(x+\\varphi)',
+      tip: '中档三角就干两件事：① 给角求值先展开和差角切化弦（如24年T4拆 $\\cos(\\alpha\\pm\\beta)$）；② 给式子求性质一律先“二倍角降幂 + 辅助角合一”化成一个 $A\\sin(\\omega x+\\varphi)$。',
+      enough: '背死两角和差、二倍角降幂公式与 $a\\sin x+b\\cos x$ 合一变形。',
+      stop: '严禁背和差化积、积化和差、万能公式、三倍角公式。',
+      verify: '独立做对 24年T4（由 $\\cos(\\alpha+\\beta)=m, \\tan\\alpha\\tan\\beta=2$ 求 $\\cos(\\alpha-\\beta)$），并把 $\\sin 2x + \\sqrt{3}\\cos 2x$ 合一求周期与最大值。',
+      deps: ['h_trig_induce', 'b_alg']
+    },
+
+    p_triangle_solve: {
+      id: 'p_triangle_solve', kind: 'point', modId: 'mod4', stage: 2, tier: 'mid', scoreEst: 7,
+      name: '正余弦定理边角互化、几何图形解三角形与面积最值',
+      exams: ['24年T15大题 (13分)', '26年T16大题 (15分)'],
+      formula: '\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R, \\quad c^2 = a^2+b^2-2ab\\cos C, \\quad S = \\frac{1}{2}ab\\sin C',
+      tip: '第 15/16 题满分粮仓！24年是标准边角互化求角算面积，26年是在延长线平行垂直几何图里连用两次正余弦定理。口诀：齐次边化角，平方余弦定，最值找不等式。',
+      enough: '熟练边角互化求特殊角，会在含中线/角平分线/延长线的两个相邻三角形里倒角用正余弦定理，会结合基本不等式求面积周长最值。',
+      stop: '遇到多选第11题那种超长三角恒等变形（如25年T11）直接战略跳过，保住大题 13–15 分才是王道！',
+      verify: '脱稿完整写出 24年T15 与 26年T16 两道真题大题步骤，算对最终数值零失误。',
+      deps: ['h_trig_induce', 'p_trig_trans', 'b_plane_geo', 'h_amgm']
+    },
+
+    p_hard_trig: {
+      id: 'p_hard_trig', kind: 'point', modId: 'mod4', stage: 4, tier: 'hard', scoreEst: 4,
+      name: '解三角形多选压轴与多元三角极值',
+      exams: ['25年T11多选 (6分)'],
+      formula: '\\cos 2A + \\cos 2B + 2\\sin C = 2 \\text{ 等多元非线性耦合转化}',
+      tip: '压轴排雷：技巧性极强、耗时极长。考场遇到此类多选尾题，30秒试不出特值（如直角/等腰）就果断放弃或只选1个必对项。',
+      enough: '目标 110+ 直接跳过不学。',
+      stop: '全部跳过。',
+      verify: '战略放弃项，无需验货。',
+      deps: ['p_triangle_solve']
+    },
+
+    h_seq_basic: {
+      id: 'h_seq_basic', kind: 'hub', modId: 'mod5', stage: 1, tier: 'basic', scoreEst: 4,
+      name: '等差 / 等比数列基本量、前 n 项和与分段配对性质',
+      exams: ['25年T13 (5分)', '26年T7 (5分)'],
+      formula: 'a_n = a_1+(n-1)d, \\; S_n = \\frac{n(a_1+a_n)}{2}; \\quad a_n = a_1 q^{n-1}, \\; S_n = \\frac{a_1(1-q^n)}{1-q} \\; (q\\ne 1)',
+      tip: '送分铁律：不管题目包装成古塔（26年T7一百零八塔）还是分段和（25年T13给 $S_4, S_8$ 求 $q$），一律化成首项 $a_1$ 和 $d / q$ 列方程，等比求和先看 $q$ 是否为 1！',
+      enough: '背熟 4 个通项求和公式、等差下标和性质（$a_m+a_n=a_p+a_q$）与分段和成等差/等比性质。',
+      stop: '不碰等比混数论整除压轴（如26年T14连续9项等比极值）。',
+      verify: '独立做对 25年T13（正项等比 $S_4=4, S_8=68$ 求 $q$）和 26年T7（12行数配6对成等差求公差）。',
+      deps: ['b_alg', 'b_quad']
+    },
+
+    p_seq_rec: {
+      id: 'p_seq_rec', kind: 'point', modId: 'mod5', stage: 2, tier: 'mid', scoreEst: 3,
+      name: '递推求通项（消 Sn、累加累乘、同除/待定构造）',
+      exams: ['25年T16(1) (6分)'],
+      formula: 'a_n = S_n - S_{n-1} \\; (n \\ge 2, \\text{ 必验 } n=1!), \\quad a_{n+1} = pa_n + q \\Rightarrow a_{n+1}+\\lambda = p(a_n+\\lambda)',
+      tip: '数列大题第(1)问高频套路：要么题目直接提示“证 $\\{na_n\\}$ 是等差数列”（如25年T16(1)，顺着提示化简后项减前项等于常数就白拿6分！），要么 $S_n$ 与 $a_n$ 作差消和。',
+      enough: '只掌握 ① $S_n - S_{n-1}$（验 $n=1$）；② 顺着题干提示证新数列是等差/等比；③ 累加法、累乘法、$a_{n+1}=pa_n+q$ 这几种固定动作。',
+      stop: '见到不动点法求分式递推、特征根方程求二阶递推直接关视频不学！',
+      verify: '脱稿写出 25年T16(1) 证明 $\\{na_n\\}$ 为等差数列并求出 $a_n$ 通项。',
+      deps: ['h_seq_basic', 'b_alg']
+    },
+
+    p_seq_sum: {
+      id: 'p_seq_sum', kind: 'point', modId: 'mod5', stage: 2, tier: 'mid', scoreEst: 3,
+      name: '错位相减法与裂项相消求和（含多项式求导包装）',
+      exams: ['25年T16(2) (9分·求导转错位相减)'],
+      formula: '\\frac{1}{n(n+1)} = \\frac{1}{n} - \\frac{1}{n+1}, \\quad \\text{等差}\\times\\text{等比} \\xrightarrow{\\text{乘公比错位作差}} T_n',
+      tip: '看穿换汤不换药：25年T16(2) 让你对 $f(x)=\\sum a_k x^k$ 求导算 $f\'(-2)$，求完导代 $-2$ 进去一看——根本就是等差 $\\times (-2)^{n-1}$ 的错位相减！',
+      enough: '练熟分式裂项相消（注意前面剩几项后面就对称剩几项）和错位相减（对准指数、数准中间等比项数、最后别漏减尾巴那一项）。',
+      stop: '不碰先放缩再裂项证不等式的老派压轴大题。',
+      verify: '独立算出 $\\sum_{k=1}^n (2k+1)\\cdot 2^k$ 的错位相减结果，并做完 25年T16(2) 算对 $f\'(-2)$。',
+      deps: ['h_seq_basic', 'b_alg', 'h_deriv_tan']
+    },
+
+    p_hard_seq: {
+      id: 'p_hard_seq', kind: 'point', modId: 'mod5', stage: 4, tier: 'hard', scoreEst: 4,
+      name: '数列放缩不等式与数论窗口极值小题',
+      exams: ['26年T14填空压轴 (5分)'],
+      formula: 'S_n = n^2+n \\text{ 中找连续9项等比求 } q_{\\max} \\text{ 等竞赛风问题}',
+      tip: '压轴排雷：26年T14完全是竞赛/强基下放风格，普通考生考场死磕15分钟也写不出。看到第14题长这样，10秒内战略跳过保大题！',
+      enough: '目标 110+ 直接跳过。',
+      stop: '全部跳过。',
+      verify: '战略放弃项，无需验货。',
+      deps: ['p_seq_rec', 'p_seq_sum']
+    },
+
+    /* -------------------- C. 模块 6 ~ 模块 10 考点与跨模块枢纽 -------------------- */
+    h_solid_basic: {
+      id: 'h_solid_basic', kind: 'hub', modId: 'mod6', stage: 1, tier: 'basic', scoreEst: 8,
+      name: '柱锥台球基础表面积体积 & 线面平行/垂直判定证明',
+      exams: ['24年T5 (5分)', '25年T9 (6分)', '24/25/26立几大题第(1)问'],
+      formula: 'V_{\\text{柱}}=Sh, \\; V_{\\text{锥}}=\\frac{1}{3}Sh, \\; V_{\\text{球}}=\\frac{4}{3}\\pi R^3, \\; S_{\\text{圆锥侧}}=\\pi r l',
+      tip: '白捡 10 分区！小题直接套体积侧面积公式（24年T5）；大题第(1)问证平行就“找中点凑中位线或平行四边形”（26年T15(1)），证垂直就“等腰三线合一+勾股凑两条相交垂线”（25年T17(1)）。',
+      enough: '背熟柱、锥、球表面积体积公式；熟练写出“线线平行 $\\Rightarrow$ 线面平行”和“垂直平面内两条相交直线 $\\Rightarrow$ 线面垂直”的标准四行证明步骤。',
+      stop: '不碰祖暅原理怪异几何体截面体积竞赛题。',
+      verify: '独立做对 24年T5（圆柱圆锥同底等侧面积求体积）和 26年T15(1)（直三棱柱取两中点证线面平行）。',
+      deps: ['b_plane_geo', 'b_alg']
+    },
+
+    p_space_vec: {
+      id: 'p_space_vec', kind: 'point', modId: 'mod6', stage: 3, tier: 'mid', scoreEst: 8,
+      name: '空间向量建系求法向量、空间角与点/线到面距离',
+      exams: ['24年T17(2) (9分)', '25年T17(2)(ii) (6分)', '26年T15(2) (7分)'],
+      formula: '\\sin\\theta_{\\text{线面}} = |\\cos\\langle\\vec{v},\\vec{n}\\rangle| = \\frac{|\\vec{v}\\cdot\\vec{n}|}{|\\vec{v}||\\vec{n}|}, \\quad d_{\\text{点到面}} = \\frac{|\\overrightarrow{AP}\\cdot\\vec{n}|}{|\\vec{n}|}',
+      tip: '文科生稳上 110 的定海神针！连续三年立几大题第(2)问全能靠建系死算解决。特别注意 26年T15(2) 考了“线到平面的距离”（因为线面平行，就是线上任意一点到平面的距离公式）！',
+      enough: '背死三个空间向量公式：① 异面直线夹角余弦；② 线面角正弦 $= |\\cos\\langle\\vec{v},\\vec{n}\\rangle|$；③ 二面角余弦（看图判锐钝，或求正弦 $\\sqrt{1-\\cos^2}$ 如24年T17）及点到面距离公式。',
+      stop: '坚决不用传统纯几何作二面角平面角硬证硬算（耗脑且极易崩），有墙角一律建系算坐标！',
+      verify: '脱稿完整算对 26年T15(2)（利用线面角 $45^\\circ$ 定边长并算出线到面距离为 1）与 24年T17(2)。',
+      deps: ['h_solid_basic', 'b_space_coord', 'h_vec_coord', 'h_trig_induce']
+    },
+
+    p_solid_ball: {
+      id: 'p_solid_ball', kind: 'point', modId: 'mod6', stage: 3, tier: 'mid', scoreEst: 2,
+      name: '常规外接球找球心模型（补长方体 / 底面外心垂线勾股）',
+      exams: ['25年T17(2)(i) (4分·证球心在底面)'],
+      formula: '\\text{长方体/墙角棱锥：}(2R)^2 = a^2 + b^2 + c^2; \\quad \\text{通用：} R^2 = r_{\\text{底外接圆}}^2 + d_{\\text{球心到底面}}^2',
+      tip: '外接球不再只是选填专利，25年T17直接放进大题考“证明球心 $O$ 在底面 $ABCD$ 上”！只要抓住定义“球心到各顶点距离相等（或直角三角形斜边中点到三顶点等距）”，勾股列式即破。',
+      enough: '只掌握 ① 三条棱互相垂直补成长方体；② 直棱柱球心在上下底面外心连线中点；③ 直角斜边中点即外心（25年T17核心）这三种高频模型。',
+      stop: '见到不规则斜三棱锥双侧面二面角外接球、复杂多面体内切球压轴直接跳过。',
+      verify: '算出三条侧棱两两垂直且长为 $1, 2, 2$ 的三棱锥外接球表面积，并看懂 25年T17(2)(i) 球心在底面的勾股验证。',
+      deps: ['h_solid_basic', 'b_plane_geo']
+    },
+
+    p_hard_solid: {
+      id: 'p_hard_solid', kind: 'point', modId: 'mod6', stage: 4, tier: 'hard', scoreEst: 5,
+      name: '空间动点二面角、动态截面与复杂轨迹多选',
+      exams: ['26年T10多选 (6分)'],
+      formula: '\\text{空间双动点定距离与二面角约束极值}',
+      tip: '压轴排雷：26年T10用几何法想极易心态爆炸（若时间充裕建系验证单选项拿 2–3 分即可，绝不强求全选 6 分）。',
+      enough: '目标 110+ 战略跳过，考场多选至多挑 1 个能用特值/建系秒验的选项保 2 分。',
+      stop: '不刷复杂立体动态截面周长面积函数题库。',
+      verify: '战略放弃项，无需验货。',
+      deps: ['p_space_vec', 'p_solid_ball']
+    },
+
+    p_stat_base: {
+      id: 'p_stat_base', kind: 'point', modId: 'mod7', stage: 1, tier: 'basic', scoreEst: 4,
+      name: '样本数字特征（中位数/百分位数/均值方差）、直方图与正态分布',
+      exams: ['26年T1 (5分·中位数)', '24年T9多选 (6分·正态分布)'],
+      formula: '\\bar{x}=\\frac{1}{n}\\sum x_i, \\; s^2=\\frac{1}{n}\\sum(x_i-\\bar{x})^2; \\quad Z\\sim N(\\mu,\\sigma^2) \\Rightarrow P(Z<\\mu)=0.5',
+      tip: '纯送分白肉！26年开卷第1题就是把5个数从小到大排好找中间数（5分到手）！正态分布根本不用算积分，只画对称钟形曲线盯住对称轴 $x=\\mu$ 和题目给的 $\\mu+\\sigma$ 面积加减（24年T9拿6分）。',
+      enough: '会排序求中位数与第 $p$ 百分位数（算 $n\\times p\\%$：非整数向上取整，整数取它和下一位的平均）；会看频率直方图（小长方形面积=频率）；会用正态曲线对称性。',
+      stop: '不背正态分布密度函数那个吓人的指数根号表达式（高考永远不会让你代入算它）。',
+      verify: '秒做 26年T1（`6,8,4,5,12` 的中位数及第80百分位数）和 24年T9 正态分布多选题。',
+      deps: ['b_alg', 'b_axis_abs']
+    },
+
+    p_stat_chi: {
+      id: 'p_stat_chi', kind: 'point', modId: 'mod7', stage: 1, tier: 'basic', scoreEst: 2,
+      name: '2×2 列联表独立性检验（χ²）与线性回归套公式',
+      exams: ['25年T15大题 (13分!)'],
+      formula: '\\chi^2 = \\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)} \\quad (\\text{卷面必给公式与临界值表})',
+      tip: '按同一把尺子这绝对是基础送分！2025年直接作为第15题送了整整 13 分：公式卷子上印得清清楚楚，你要做的只是把表格里的 $20, 180, 780$ 代进去先约分再乘除，比临界值 $10.828$ 大就写“有关”！',
+      enough: '会补全 $2\\times 2$ 列联表、代入卷面给的 $\\chi^2$ 或回归系数 $\\hat{b}$ 公式先约分再细心算对数字，背熟一句标准结论话术（因 $\\chi^2 > x_{\\alpha}$，依据小概率值 $\\alpha$ 的检验认为两者有关）。',
+      stop: '不用死背 $\\chi^2$ 和最小二乘那串长公式（新高考卷面都会附公式），把力气花在“大数先约分防算错”上。',
+      verify: '拿草稿纸手算一遍 25年T15（1000人列联表），检查 $\\chi^2$ 约分计算与文字结论是否一分不扣。',
+      deps: ['p_stat_base', 'b_alg']
+    },
+
+    h_count_prob: {
+      id: 'h_count_prob', kind: 'hub', modId: 'mod7', stage: 2, tier: 'basic', scoreEst: 2,
+      name: '古典概型与分类加法 / 分步乘法计数原理',
+      exams: ['25年T15(1)', '概率选填与大题第一问基石'],
+      formula: 'P(A) = \\frac{A\\text{包含的样本点数}}{\\text{总样本点数}}, \\quad P(\\bar{A}) = 1 - P(A)',
+      tip: '概率大厦的地板：一步能干完的事（选A方案或B方案）用加法；必须分第一步、第二步连着干完的事用乘法。正面情况多就立刻算“1 减反面（正难则反）”。',
+      enough: '分清“分类相加、分步相乘”、“有放回 vs 无放回”，熟练用“1 减对立事件”简化至少有一个的问题。',
+      stop: '不碰容斥错排递推等奥数计数题。',
+      verify: '袋中有3红2白共5球，无放回摸2球，独立用“1减全红/全白”或组合数算出“至少有1白球”的概率。',
+      deps: ['b_comb_calc']
+    },
+
+    p_perm_binom: {
+      id: 'p_perm_binom', kind: 'point', modId: 'mod7', stage: 2, tier: 'mid', scoreEst: 2,
+      name: '常见排列组合（选排/捆绑/插空）与二项式定理通项',
+      exams: ['24年T14 (5分)', '选填高频轮考'],
+      formula: '(a+b)^n \\text{ 第 } r+1 \\text{ 项：} T_{r+1} = C_n^r a^{n-r} b^r, \\quad \\text{令 } x=1 \\text{ 求各项系数和}',
+      tip: '二项式定理只背一个通项公式就能通杀 95% 的题：把含 $x$ 的幂指数整理到一起令它等于目标次幂求出 $r$；排列组合只抓特殊元素优先、相邻捆绑、不相邻插空。',
+      enough: '会用二项式通项求指定项系数/常数项、赋值法（令 $x=1$ 或 $-1$）求系数和；掌握捆绑、插空、分组分配基础套路。',
+      stop: '若遇到填空第14题出复杂博弈计数且列举超3分钟无头绪，果断跳过去做大题。',
+      verify: '独立求出 $(2x - \\frac{1}{\\sqrt{x}})^6$ 展开式中的常数项与各项系数之和。',
+      deps: ['h_count_prob', 'b_exp_log', 'b_alg']
+    },
+
+    p_prob_rv: {
+      id: 'p_prob_rv', kind: 'point', modId: 'mod7', stage: 2, tier: 'mid', scoreEst: 6,
+      name: '条件概率、全概率树状图与离散随机变量分布列期望（含对称/线性巧算）',
+      exams: ['26年T17大题 (15分)', '26年T8 (5分)', '25年T14 (5分)'],
+      formula: 'P(B|A)=\\frac{P(AB)}{P(A)}, \\quad E(X)=\\sum x_i p_i, \\quad E(X_1+X_2)=E(X_1)+E(X_2)',
+      tip: '近两年广东卷重磅风向！① 大题如 26年T17（投篮停止次数）：先画树状图列全 $X$ 所有取值，算完分布列立刻验“概率之和=1”！② 小题如 25年T14/26年T8：硬列分布列算死人，用“期望可拆成单个之和”或“空间中心对称和为0” 30秒直接秒杀！',
+      enough: '背准条件概率公式 $P(B|A)=\\frac{P(AB)}{P(A)}$、独立重复二项分布 $B(n,p)$ 期望 $np$，会画树状图写分布列验和为 1，以及“期望线性拆分/对称求和”巧招。',
+      stop: '遇到概率融合复杂递推数列大题的第(3)小问可战略放弃，稳拿前两问 10–12 分。',
+      verify: '脱稿做完 26年T17（写出 $N=4,p=\\frac{1}{3}$ 分布列并证条件概率等式）及 26年T8（64点挖去 $(1,1,1)$ 求坐标和期望）。',
+      deps: ['h_count_prob', 'p_stat_base', 'h_seq_basic', 'b_alg']
+    },
+
+    h_conic_std: {
+      id: 'h_conic_std', kind: 'hub', modId: 'mod8', stage: 1, tier: 'basic', scoreEst: 8,
+      name: '椭圆 / 双曲线 / 抛物线定义、标准方程、焦点准线与离心率',
+      exams: ['24年T12/16(1)', '25年T3/18(1)', '26年T5/12/18(1)'],
+      formula: '\\text{椭圆 } a^2=b^2+c^2 \\; (e=\\frac{c}{a}<1); \\quad \\text{双曲线 } c^2=a^2+b^2 \\; (e>1); \\quad \\text{抛物线 } y^2=2px \\Rightarrow F(\\frac{p}{2},0)',
+      tip: '千万别被“圆锥曲线”四个字吓住！连续三年每年都有 1–2 道选填 + 第18题第(1)问（合计 9–14 分）纯粹只考这套基础公式！只要分清椭圆 $a$ 最大、双曲线 $c$ 最大、先把方程右边化成 $1$（如26年T12：$5x^2-6y^2=1 \\Rightarrow a^2=\\frac{1}{5}, b^2=\\frac{1}{6}$），分分钟白捡！',
+      enough: '背熟三种曲线的标准方程、焦点位置判别、$a,b,c$ 关系、离心率 $e=\\frac{c}{a}$、双曲线渐近线 $y=\\pm\\frac{b}{a}x$ 及抛物线焦点 $(\\frac{p}{2},0)$ 准线 $x=-\\frac{p}{2}$。',
+      stop: '这一节点只管求方程和基本量，不掺和后面的直线联立。',
+      verify: '一口气秒杀 25年T3、26年T5、26年T12 和 26年T18(1) 四道真题（全对才算绿灯！）。',
+      deps: ['b_line_eq', 'b_quad', 'b_plane_geo', 'b_alg']
+    },
+
+    p_line_circle: {
+      id: 'p_line_circle', kind: 'point', modId: 'mod8', stage: 2, tier: 'mid', scoreEst: 3,
+      name: '直线与圆的位置关系（圆心距 d、切线与垂径定理弦长）',
+      exams: ['25年T7 (5分)', '26年T11基础项'],
+      formula: '(x-a)^2+(y-b)^2=r^2 \\Rightarrow \\text{圆心距 } d=\\frac{|Aa+Bb+C|}{\\sqrt{A^2+B^2}}, \\quad \\text{弦长 }=2\\sqrt{r^2-d^2}',
+      tip: '旧指南漏掉的高性价比黄金点！记住铁律：**直线与圆永远不要联立方程用韦达！** 一律算“圆心到直线距离 $d$”和半径 $r$ 比大小（$d=r$ 相切，$d<r$ 相交勾股算弦长）。25年T7画个圆心距 $d$ 和 $r\\pm 1$ 对比1分钟拿5分！',
+      enough: '会把一般方程配成圆心半径式，用圆心距 $d$ 判断相切/相交、算弦长、判断圆上到直线距离为某值的点的个数（25年T7）。',
+      stop: '遇到三个圆截弦长加柯西不等式极值（26年T11后两项）直接战略放弃。',
+      verify: '独立做对 25年T7（圆 $x^2+(y+2)^2=r^2$ 上到直线 $y=\\sqrt{3}x+2$ 距离为1的点恰有2个求 $r$ 范围）。',
+      deps: ['b_line_eq', 'b_plane_geo', 'b_quad']
+    },
+
+    p_conic_mid: {
+      id: 'p_conic_mid', kind: 'point', modId: 'mod8', stage: 3, tier: 'mid', scoreEst: 6,
+      name: '抛物线定义转化、中点弦点差法 & 直线联立韦达保底步骤分',
+      exams: ['24年T16(2) (10分)', '25年T10多选', '25年T18(2)(i)', '26年T18(2)(i)'],
+      formula: '|AB| = \\sqrt{1+k^2}\\cdot|x_1-x_2|, \\quad \\text{点差法：} k_{AB}\\cdot k_{OM} = -\\frac{b^2}{a^2} \\text{（椭圆）}',
+      tip: '第 18 题抢分策略：哪怕最后一小问算不到底，只要把 ① 设直线方程 → ② 联立椭圆消元化出一元二次方程 → ③ 写出 $\\Delta > 0$ 和韦达 $x_1+x_2, x_1 x_2$ → ④ 代入弦长/面积/向量条件，就能稳稳装走 8–12 分步骤分！而且 24年T16 和 26年T18(2)(i) 计算量都很温和，完全能算到底。',
+      enough: '掌握抛物线“到焦点距离换到准线垂线”（25年T10稳拿前几项）、中点弦点差法，以及直线过焦点设 $x=my+t$ 或 $y=kx+m$ 联立写韦达求弦长面积的标准流水线。',
+      stop: '见到极点极线、齐次化平移坐标系、阿波罗尼斯圆、蒙日圆等网课炫技名词立刻关掉！',
+      verify: '脱稿完整算完 24年T16(2) 与 26年T18(2)(i) 两道椭圆求直线方程真题。',
+      deps: ['h_conic_std', 'b_line_eq', 'b_vieta', 'h_quad_ineq', 'h_vec_coord', 'h_amgm']
+    },
+
+    p_hard_conic: {
+      id: 'p_hard_conic', kind: 'point', modId: 'mod8', stage: 4, tier: 'hard', scoreEst: 6,
+      name: '非对称韦达、定点定值、多圆截弦与新轨迹压轴',
+      exams: ['24年T11多选', '25年T18(2)(ii)', '26年T11多选'],
+      formula: '\\text{复杂多动点消参、非对称韦达配凑与自定义轨迹最值}',
+      tip: '压轴排雷：多选第11题（如24年丝带曲线可只代原点拿A项2分即走）和第18题最后一小问繁琐极值，写完韦达保底步骤就体面撤退，把时间留给检查前面 110 分！',
+      enough: '目标 110+ 只写到联立韦达步骤即止损。',
+      stop: '不刷解析几何压轴专项卷。',
+      verify: '战略放弃项，无需验货。',
+      deps: ['p_conic_mid', 'p_line_circle']
+    },
+
+    h_deriv_tan: {
+      id: 'h_deriv_tan', kind: 'hub', modId: 'mod9', stage: 1, tier: 'basic', scoreEst: 5,
+      name: '基本求导公式、四则/复合求导与曲线切线方程',
+      exams: ['24年T13 (5分)', '25年T12 (5分)', '26年T4 (5分)'],
+      formula: '(x^n)\'=nx^{n-1}, \\; (e^x)\'=e^x, \\; (\\ln x)\'=\\frac{1}{x}; \\quad \\text{切线：} y - f(x_0) = f\'(x_0)(x - x_0)',
+      tip: '千万别把导数全当难题！连续三年每年必出一道 5 分切线小题（26年单选第4题、25年填空第12题、24年填空第13题），而且 25年T16 数列求和都用到了求导！固定三步：① 求导函数 $f\'(x)$；② 代切点横坐标 $x_0$ 得斜率 $k$（不知道切点就设切点为 $x_0$）；③ 套点斜式！',
+      enough: '背熟幂、指、对、正余弦求导公式，乘法前导后不导+前不导后导，除法分母平方，简单复合求导（如 $e^{2x}$ 乘个 2），以及“在某点切线 / 已知切线反求参数 / 简单公切线设两切点”。',
+      stop: '严禁去学大学洛必达法则、泰勒级数展开炫技。',
+      verify: '10分钟内独立做对 26年T4、25年T12、24年T13 连续三年全部三道切线高考真题！',
+      deps: ['b_exp_log', 'b_line_eq', 'b_alg']
+    },
+
+    p_func_piece: {
+      id: 'p_func_piece', kind: 'point', modId: 'mod9', stage: 2, tier: 'mid', scoreEst: 2,
+      name: '分段函数求值、图像草图与分段单调性衔接条件',
+      exams: ['24年T6 (5分)', '26年T19(1)分段解不等式'],
+      formula: '\\text{全区间单调递增} \\Leftrightarrow \\text{左段单增} + \\text{右段单增} + \\text{交界处左端值} \\le \\text{右端值}',
+      tip: '分段函数就盯两个坑：① 代值时先看自变量落在哪一段地盘里；② 全程单调递增不仅两段各自递增，**分界点处左边最高点绝不能比右边起点还高**（24年T6就是漏掉交界处 $-a \\le 1$ 必错）！',
+      enough: '会分段套娃求值、分两段解不等式合并并集（直接拿下26年第19题第1问4分！），牢记分段单调“三件套”不等式组。',
+      stop: '不碰分段函数嵌套复合方程求 7~8 个零点的偏难模拟题。',
+      verify: '独立做对 24年T6（分段函数在 $\\mathbb{R}$ 上单增求 $a$ 范围）。',
+      deps: ['b_parabola', 'b_exp_log', 'h_quad_ineq']
+    },
+
+    p_func_prop: {
+      id: 'p_func_prop', kind: 'point', modId: 'mod9', stage: 3, tier: 'mid', scoreEst: 3,
+      name: '函数奇偶性、周期性、对称性翻译与草图求值',
+      exams: ['25年T5 (5分)', '24年T18(2)证中心对称'],
+      formula: 'f(-x)=\\pm f(x); \\quad f(x+T)=f(x); \\quad f(a+x)=f(a-x) \\text{ 轴对称}; \\quad f(x)+f(2a-x)=2b \\text{ 中心对称}',
+      tip: '把黑话翻译成人话就赢了：括号里两个式子相加除以 2 是常数 $a$，就是对称（相等是轴对称 $x=a$，相加等于 $2b$ 是中心对称 $(a,b)$，24年T18第2问直接套 $f(x)+f(2-x)=2a$ 白拿分）；相减是常数就是周期！',
+      enough: '熟记奇偶函数（奇函数定义域含0则 $f(0)=0$）、周期平移代值（25年T5把 $-\\frac{3}{4}$ 利用偶函数和周期2挪到 $[2,3]$ 区间秒算）与对称中心/对称轴验证。',
+      stop: '见到双对称叠加抽象递推比大小压轴（24年T8）直接放弃。',
+      verify: '独立秒杀 25年T5（周期2偶函数求 $f(-\\frac{3}{4})$）和 24年T18(2)（证明函数中心对称）。',
+      deps: ['b_parabola', 'b_exp_log', 'b_alg']
+    },
+
+    p_deriv_mono: {
+      id: 'p_deriv_mono', kind: 'point', modId: 'mod9', stage: 3, tier: 'mid', scoreEst: 6,
+      name: '求导通分因式分解列表：单调区间、极值最值与简单分离参数',
+      exams: ['24年T10多选 (6分)', '24年T18(1) (5分)', '26年T6 (5分)', '25年T19(1) (4分)'],
+      formula: '\\text{① 写定义域} \\to \\text{② 求 } f\'(x) \\text{ 通分因式分解} \\to \\text{③ 令 } f\'(x)=0 \\text{ 列表标 } +/- \\to \\text{④ 画增减箭头找极值}',
+      tip: '导数中档题雷打不动的四步铁律！求完导第一件事是**通分+提公因式**（把恒正的 $e^x$ 或偶次平方剥离出去，剩下的二次/一次式一眼看出正负号）。遇到简单恒成立 $f\'(x)\\ge 0$ 求参数（如24年T18(1)、26年T6），直接分离参数或找极值点代入即破！',
+      enough: '熟练对三次多项式（24年T10）及简单含 $e^x, \\ln x$ 的函数列表求单调区间和极值最值；掌握不含参或极简一次含参（两根好分解）讨论与分离参数求最值。',
+      stop: '见到**同构变形、隐零点设而不求、极值点偏移、凹凸反转双变量不等式放缩**等压轴字眼，立刻关掉绝不内耗！',
+      verify: '脱稿做对 24年T10、26年T6（$f(x)=\\frac{x+2}{e^x+a}$ 最大值为1求 $a$）和 24年T18(1)。',
+      deps: ['h_deriv_tan', 'h_quad_ineq', 'b_quad', 'b_exp_log', 'b_alg']
+    },
+
+    p_hard_deriv: {
+      id: 'p_hard_deriv', kind: 'point', modId: 'mod9', stage: 4, tier: 'hard', scoreEst: 6,
+      name: '导数同构、隐零点放缩、极值点偏移与指对复杂比大小',
+      exams: ['24年T8/18(3)', '25年T8/19(2)(3)'],
+      formula: 'e^x \\ge x+1, \\; \\ln x \\le x-1 \\text{ 多重嵌套放缩与极值点偏移}',
+      tip: '压轴排雷：135+ 学霸专属肉搏区，投入 100 小时考场也未必写得出，彻底舍弃换取前面 110 分的高正确率！',
+      enough: '目标 110+ 彻底放弃。',
+      stop: '全部放弃。',
+      verify: '战略放弃项，无需验货。',
+      deps: ['p_deriv_mono', 'p_func_prop']
+    },
+
+    p_new_first: {
+      id: 'p_new_first', kind: 'point', modId: 'mod10', stage: 3, tier: 'mid', scoreEst: 4,
+      name: '第19题压轴大题第(1)问“白捡4分”破题术',
+      exams: ['24年T19(1) (4分)', '26年T19(1) (4分)'],
+      formula: '\\text{把题目吓人的抽象字母换成第(1)问给的具体数字（如 } m=1, x_0=-1\\text{），逐字翻译成高一不等式或掰手指列举}',
+      tip: '上帝视角独家拆解！很多人看到第19题新定义直接吓得整题留白，其实**第(1)问是命题人专门送给普通考生的 4 分安慰奖**！你看 24年T19(1) 只是从 6 个数删 2 个让剩下 4 个成等差，列举 `(1,2),(1,6),(5,6)` 就拿 4 分；26年T19(1) 只是把 $x_0=-1$ 代进分段函数解 $2^{-1+d}>\\frac{1}{2}$ 和 $1-(-1+d)>\\frac{1}{2}$ 求并集 $(0, \\frac{3}{2})$，3分钟白捡 4 分！拿完第(1)问立刻收笔绝不看第(2)问！',
+      enough: '养成“不管第19题多吓人，必花 3~4 分钟把第(1)问的具体数字代进新定义式子里翻译一遍”的习惯，做完第(1)问立刻停手回头检查全卷。',
+      stop: '严禁在第19题第(2)、(3)问上恋战超过 1 分钟，也绝不专门去刷数论/抽象集合新定义压轴题库！',
+      verify: '亲手做一遍 24年T19(1) 和 26年T19(1) 的第(1)小问，亲眼验证这 4 分是不是纯高一基础就能白拿！',
+      deps: ['h_set_op', 'h_quad_ineq', 'h_seq_basic', 'p_func_piece']
+    },
+
+    p_hard_new: {
+      id: 'p_hard_new', kind: 'point', modId: 'mod10', stage: 4, tier: 'hard', scoreEst: 9,
+      name: '新定义抽象逻辑证明、数论构造与高等数学下放（第19题后两问）',
+      exams: ['24年T19(2)(3) (13分)', '26年T19(2)(3) (13分)'],
+      formula: '\\text{抽象集合包含证明、数学归纳构造与高等分析思想}',
+      tip: '绝对禁区：如 26年T19 第(3)问连 140 分高手考场都是废题。拿完第(1)问的 4 分后，这 13 分大大方方让给竞赛生！',
+      enough: '彻底放弃。',
+      stop: '彻底放弃。',
+      verify: '战略放弃项，无需验货。',
+      deps: ['p_new_first']
+    }
+  };
+
+  /* 修复 b_space_coord 公式行使其在单行内整洁呈现 */
+  GRAPH.b_space_coord.formula = '\\vec{n}\\cdot\\vec{a} = 0, \\; \\vec{n}\\cdot\\vec{b} = 0 \\xrightarrow{\\text{令一维}=1} \\vec{n} = (x, y, z)';
+
+  /* ==================== 4. 考场 19 题逐题沙盘 & 2024–2026 广东真卷实录 ==================== */
+  const SANDBOX_SLOTS = [
+    { q: '单选第 1–5 题（25分）', tag: 'basic', tagTxt: '必拿满 25 分', rule: '纯基础送分区（集合、复数、向量、中位数、切线、离心率、体积）。限时 10–12 分钟内稳准狠全拿下，严禁看错“虚部/不正确的是”。' },
+    { q: '单选第 6–7 题（10分）', tag: 'mid', tagTxt: '主抓 5–10 分', rule: '中档核心题（分段函数、直线与圆、导数极值、等差应用、三角草图）。按固定套路算，单题超 3 分钟没思路先做记号跳过去。' },
+    { q: '单选第 8 题（5分）', tag: 'hard', tagTxt: '30秒特值/果断蒙', rule: '单选压轴位（偶尔如26年T8考对称期望可秒，若如24年T8/25年T8抽象比大小则试代特值排除两个假选项就走，绝不恋战！）。' },
+    { q: '多选第 9 题（6分）', tag: 'basic', tagTxt: '必拿满 6 分', rule: '多选送分题（24正态分布、25正三棱柱、26复数运算），四个选项逐一细心验算，稳拿全额 6 分。' },
+    { q: '多选第 10–11 题（12分）', tag: 'mid', tagTxt: '保底策略拿 4–6 分', rule: '【文科保命纪律】新高考多选“选错得0分、少选得部分分”！特别是第11题（如26年三圆弦长），绝对不要贪心全选——只把最简单的 A 或 B 算准，只涂 1 个最笃定的选项稳赚 2–3 分就是巨大胜利！' },
+    { q: '填空第 12–13 题（10分）', tag: 'basic', tagTxt: '稳拿 5–10 分', rule: '第12题必是基础（双曲线离心率/切线求参），必须拿 5 分；第13题中档（等比求和/公切线/三角性质），细心抢分。' },
+    { q: '填空第 14 题（5分）', tag: 'hard', tagTxt: '看一眼·难就弃', rule: '填空压轴位：若是熟悉的概率期望（25年T14）可做，若是26年T14那种数论等比极值，看15秒直接跳过，省下15分钟给后面大题！' },
+    { q: '解答第 15–17 题（43分）', tag: 'mid', tagTxt: '全卷命脉·保 36–43 分', rule: '中档轮换池（三角、数列、立几建系、列联表/概率分布列）。近两年哪怕选填再难，这三道大题都很温和！务必留足 40–45 分钟写清步骤、法向量与分布列概率和=1当场验算。' },
+    { q: '解答第 18 题（17分）', tag: 'mid', tagTxt: '抢前 8–11 分步骤分', rule: '解析几何（或导数）：第(1)问求标准方程白送 4 分必拿；第(2)问前半小问或“设直线→联立→写 Δ>0 和韦达→代弦长面积”拿满步骤分，最后一小问硬骨头看剩余时间随缘。' },
+    { q: '解答第 19 题（17分）', tag: 'hard', tagTxt: '只摘第(1)问 4 分即撤', rule: '全卷终极压轴（新定义/反套路导数）：花 3–5 分钟把第(1)问具体小数字代进去翻译解出白捡 4 分，第(2)(3)问直接战略放弃，回头检查前面的计算！' }
+  ];
+
+  const REAL_PAPERS_HISTORY = [
+    {
+      yr: '2026 年广东卷（新课标 I 卷）实录',
+      note: '关键特征：选填后半段（T10/11/13/14）难度冲顶，但解答题前四题（T15–T18）全面回归课本极温和！死磕选填的考生大吃亏，懂得跳题保大题的考生稳赢。',
+      bigs: 'T15 立几直三棱柱平行与线面距(13分) · T16 解三角形与几何图形(15分) · T17 投篮分布列与条件概率(15分) · T18 椭圆面积比与基本不等式(17分) · T19 分段函数集合新定义(第1问解不等式送4分)'
+    },
+    {
+      yr: '2025 年广东卷（新课标 I 卷）实录',
+      note: '关键特征：打破死板套路——独立性检验列联表直接上 T15 白送 13 分；T16 把多项式求导和数列错位相减揉在一起；T17 把外接球放进立几大题；T19 根本没出新定义，考了三角+导数。',
+      bigs: 'T15 列联表独立性检验(13分·纯套公式) · T16 等差构造+求导错位相减(15分) · T17 四棱锥垂直+外接球+建系(15分) · T18 椭圆向量与距离最值(17分) · T19 三角函数结合导数(第1问求最值4分)'
+    },
+    {
+      yr: '2024 年广东卷（新课标 I 卷·19题新结构首年）实录',
+      note: '关键特征：首次采用 8+3+3+5 共 19 题结构，整卷没出概率解答题，居然把椭圆放在 T16 纯考中档计算，T19 开启数列可分新定义（第1问6个数列举送4分）。',
+      bigs: 'T15 解三角形正余弦面积(13分) · T16 椭圆离心率与面积求直线(15分) · T17 四棱锥平行与建系二面角(15分) · T18 对数导数+中心对称+单调性(17分) · T19 可分数列新定义(第1问枚举送4分)'
+    }
+  ];
+
+  /* ==================== 5. 固定节点索引表、双重持久化与一行存档口令码 ==================== */
+  const ALL_IDS = [
+    'b_alg', 'b_quad', 'b_parabola', 'b_vieta', 'b_axis_abs', 'b_complex_i',
+    'b_trig_val', 'b_plane_geo', 'b_line_eq', 'b_exp_log', 'b_space_coord', 'b_comb_calc',
+    'h_quad_ineq', 'h_set_op', 'h_amgm', 'p_complex', 'h_vec_coord', 'p_vec_max',
+    'h_trig_induce', 'p_trig_trans', 'p_triangle_solve', 'p_hard_trig',
+    'h_seq_basic', 'p_seq_rec', 'p_seq_sum', 'p_hard_seq',
+    'h_solid_basic', 'p_space_vec', 'p_solid_ball', 'p_hard_solid',
+    'p_stat_base', 'p_stat_chi', 'h_count_prob', 'p_perm_binom', 'p_prob_rv',
+    'h_conic_std', 'p_line_circle', 'p_conic_mid', 'p_hard_conic',
+    'h_deriv_tan', 'p_func_piece', 'p_func_prop', 'p_deriv_mono', 'p_hard_deriv',
+    'p_new_first', 'p_hard_new'
+  ];
+
+  const LS_KEY = 'xi_math_godview_v1';
+  const LS_BAK = 'xi_math_godview_v1_bak';
+  const DAY_MS = 86400000;
+  const EPOCH_BASE_DAY = 19723; // 2024-01-01 基准天数
+
+  function defaultStore() {
+    return {
+      v: 1,
+      tier: 'basic_mid',
+      theme: 'light',
+      mapMode: 'stages',
+      brickFilter: 'all',
+      aiPref: '',
+      lastBackupAt: 0,
+      changesSinceBackup: 0,
+      nodes: {} // { [id]: { s: 0|1|2, t: ms, r: 0..15 } }
+    };
+  }
+
+  // 兼容平滑迁移概念版 v0.1 旧进度（若浏览器里曾存过）
+  function migrateLegacyV01() {
+    try {
+      const raw = localStorage.getItem('math_map_concept_v01');
+      if (!raw) return null;
+      const old = JSON.parse(raw);
+      if (!old || typeof old !== 'object') return null;
+      const mapOld = {
+        b_alg: 'b_alg', b_quad: 'b_quad', b_parabola: 'b_parabola', b_ineq: 'h_quad_ineq',
+        b_set_axis: 'b_axis_abs', b_complex: 'b_complex_i', b_vec: 'h_vec_coord',
+        b_trig_base: 'b_trig_val', b_plane_geo: 'b_plane_geo', b_seq_base: 'h_seq_basic',
+        b_space_coord: 'b_space_coord', b_count_base: 'b_comb_calc', b_stat_read: 'p_stat_base',
+        b_line_dist: 'b_line_eq', b_vieta: 'b_vieta', b_exp_log: 'b_exp_log', b_deriv_rule: 'h_deriv_tan',
+        m_amgm: 'h_amgm', p1_1: 'h_set_op', p1_2: 'h_quad_ineq', p1_3: 'h_amgm',
+        p2_1: 'p_complex', p3_1: 'h_vec_coord', p3_2: 'p_vec_max',
+        p4_1: 'h_trig_induce', p4_2: 'p_trig_trans', p4_3: 'p_triangle_solve',
+        p5_1: 'h_seq_basic', p5_2: 'p_seq_rec', p5_3: 'p_seq_sum',
+        p6_1: 'p_solid_ball', p6_2: 'p_space_vec',
+        p7_1: 'p_stat_base', p7_2: 'p_perm_binom', p7_3: 'p_prob_rv', p7_4: 'p_stat_chi',
+        p8_1: 'h_conic_std', p8_2: 'p_conic_mid', p9_1: 'p_func_prop', p9_2: 'p_deriv_mono'
+      };
+      const nodes = {};
+      const now = Date.now();
+      for (const [k, v] of Object.entries(old)) {
+        const target = mapOld[k];
+        const st = Number(v) || 0;
+        if (target && st > 0) {
+          const prev = nodes[target]?.s || 0;
+          if (st > prev) nodes[target] = { s: Math.min(2, st), t: now, r: 0 };
+        }
+      }
+      if (!Object.keys(nodes).length) return null;
+      const stObj = defaultStore();
+      stObj.nodes = nodes;
+      return stObj;
+    } catch { return null; }
+  }
+
+  function sanitizeStore(raw) {
+    const base = defaultStore();
+    if (!raw || typeof raw !== 'object') return base;
+    if (['basic', 'basic_mid', 'all'].includes(raw.tier)) base.tier = raw.tier;
+    if (['light', 'dark'].includes(raw.theme)) base.theme = raw.theme;
+    if (['stages', 'modules'].includes(raw.mapMode)) base.mapMode = raw.mapMode;
+    if (['all', 'brick'].includes(raw.brickFilter)) base.brickFilter = raw.brickFilter;
+    if (typeof raw.aiPref === 'string') base.aiPref = raw.aiPref.slice(0, 200);
+    base.lastBackupAt = Number(raw.lastBackupAt) || 0;
+    base.changesSinceBackup = Number(raw.changesSinceBackup) || 0;
+    if (raw.nodes && typeof raw.nodes === 'object') {
+      for (const id of ALL_IDS) {
+        const item = raw.nodes[id];
+        if (!item) continue;
+        const s = typeof item === 'number' ? item : Number(item.s);
+        if (s === 1 || s === 2) {
+          base.nodes[id] = {
+            s,
+            t: Number(item.t) > 0 ? Number(item.t) : Date.now(),
+            r: Math.max(0, Math.min(15, Number(item.r) || 0))
+          };
+        }
+      }
+    }
+    return base;
+  }
+
+  // IndexedDB 镜像备份防浏览器误清 LocalStorage
+  function idbOpen() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('no idb'));
+      const req = indexedDB.open('XiMathGodViewDB', 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function idbSave(data) {
+    try {
+      const db = await idbOpen();
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(JSON.stringify(data), 'main');
+    } catch {}
+  }
+  async function idbLoad() {
+    try {
+      const db = await idbOpen();
+      return await new Promise(resolve => {
+        const tx = db.transaction('kv', 'readonly');
+        const req = tx.objectStore('kv').get('main');
+        req.onsuccess = () => resolve(req.result ? JSON.parse(req.result) : null);
+        req.onerror = () => resolve(null);
+      });
+    } catch { return null; }
+  }
+
+  function loadInitialStore() {
+    try {
+      const raw = localStorage.getItem(LS_KEY) || localStorage.getItem(LS_BAK);
+      if (raw) return sanitizeStore(JSON.parse(raw));
+    } catch {}
+    const migrated = migrateLegacyV01();
+    if (migrated) return migrated;
+    return defaultStore();
+  }
+
+  let store = loadInitialStore();
+
+  function persistStore(markDirty = false) {
+    if (markDirty) store.changesSinceBackup = (store.changesSinceBackup || 0) + 1;
+    const json = JSON.stringify(store);
+    try {
+      localStorage.setItem(LS_KEY, json);
+      localStorage.setItem(LS_BAK, json);
+    } catch {}
+    idbSave(store);
+  }
+
+  // 请求浏览器持久存储权限（降低手机系统清理概率）
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(() => {});
+  }
+
+  /* -------- 一行存档口令码编解码（带 CRC8 校验，超短防篡改） -------- */
+  function crc8(bytes) {
+    let crc = 0x5A;
+    for (const b of bytes) {
+      crc ^= b;
+      for (let k = 0; k < 8; k++) crc = (crc & 0x80) ? ((crc << 1) ^ 0x07) & 0xFF : (crc << 1) & 0xFF;
+    }
+    return crc;
+  }
+
+  function encodePasscode() {
+    const tierCode = store.tier === 'basic' ? 0 : (store.tier === 'basic_mid' ? 1 : 2);
+    const activeEntries = [];
+    ALL_IDS.forEach((id, idx) => {
+      const nd = store.nodes[id];
+      if (nd && (nd.s === 1 || nd.s === 2)) {
+        const dayOffset = Math.max(0, Math.min(65535, Math.floor((nd.t || Date.now()) / DAY_MS) - EPOCH_BASE_DAY));
+        activeEntries.push([idx, ((nd.s & 0x03) << 4) | (nd.r & 0x0F), (dayOffset >> 8) & 0xFF, dayOffset & 0xFF]);
+      }
+    });
+    const payload = [0x58, 0x31, (tierCode << 6) | (activeEntries.length & 0x3F)];
+    for (const e of activeEntries) payload.push(e[0], e[1], e[2], e[3]);
+    payload.push(crc8(payload));
+
+    let bin = '';
+    for (const b of payload) bin += String.fromCharCode(b);
+    const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return 'XI-V1-' + b64;
+  }
+
+  function decodePasscode(codeStr) {
+    const clean = String(codeStr || '').trim();
+    const m = clean.match(/XI-V1-([A-Za-z0-9\-_]+)/);
+    if (!m) throw new Error('未识别到 XI-V1- 开头的存档口令');
+    let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = Array.from(bin, ch => ch.charCodeAt(0));
+    if (bytes.length < 4 || bytes[0] !== 0x58 || bytes[1] !== 0x31) throw new Error('口令版本头校验失败');
+    const expectedCrc = bytes[bytes.length - 1];
+    const body = bytes.slice(0, -1);
+    if (crc8(body) !== expectedCrc) throw new Error('口令校验码不匹配，可能复制漏了字符');
+    const tierCode = (body[2] >> 6) & 0x03;
+    const count = body[2] & 0x3F;
+    if (body.length !== 3 + count * 4) throw new Error('口令长度不完整');
+    const newNodes = {};
+    for (let k = 0; k < count; k++) {
+      const base = 3 + k * 4;
+      const idx = body[base];
+      const sr = body[base + 1];
+      const dayOffset = (body[base + 2] << 8) | body[base + 3];
+      const id = ALL_IDS[idx];
+      const s = (sr >> 4) & 0x03;
+      const r = sr & 0x0F;
+      if (id && (s === 1 || s === 2)) {
+        newNodes[id] = { s, t: (EPOCH_BASE_DAY + dayOffset) * DAY_MS, r };
+      }
+    }
+    return {
+      tier: tierCode === 0 ? 'basic' : (tierCode === 2 ? 'all' : 'basic_mid'),
+      nodes: newNodes
+    };
+  }
+
+  /* ==================== 6. 图谱关系计算、保鲜回炉雷达与唯一最优指令算法 ==================== */
+  const getSt = id => store.nodes[id]?.s || 0;
+
+  function getFreshInfo(id) {
+    const rec = store.nodes[id];
+    if (!rec || !rec.s) return { s: 0, ageDays: 0, staleYellow: false, dueReview: false, daysLeft: 0, interval: 14, isSolid: false };
+    const ageDays = Math.max(0, Math.floor((Date.now() - (rec.t || Date.now())) / DAY_MS));
+    if (rec.s === 1) {
+      return { s: 1, ageDays, staleYellow: ageDays >= 3, dueReview: false, daysLeft: 0, interval: 3, isSolid: false };
+    }
+    const r = rec.r || 0;
+    const interval = r === 0 ? 14 : (r === 1 ? 30 : 60);
+    const dueReview = ageDays >= interval;
+    return {
+      s: 2,
+      r,
+      ageDays,
+      staleYellow: false,
+      dueReview,
+      daysLeft: Math.max(0, interval - ageDays),
+      interval,
+      isSolid: r >= 2 && !dueReview
+    };
+  }
+
+  function isExamNodeVisible(node, tier = store.tier) {
+    if (!node || node.kind === 'brick') return false;
+    if (tier === 'basic') return node.tier === 'basic';
+    if (tier === 'basic_mid') return node.tier === 'basic' || node.tier === 'mid';
     return true;
   }
 
-  // 递归收集某个节点/考点依赖的所有最底层砖块（去重）
-  function collectLeaves(depIds, acc = new Set()) {
-    for (const id of (depIds || [])) {
-      const n = NODES[id];
-      if (!n) continue;
-      if (!n.deps || n.deps.length === 0) acc.add(id);
-      else collectLeaves(n.deps, acc);
-    }
-    return acc;
-  }
-
-  // 计算每个共享节点在“当前筛选档位下”管着多少个考点
-  function computeUsageCounts() {
-    const counts = {};
-    Object.keys(NODES).forEach(k => counts[k] = 0);
-    for (const mod of MODULES) {
-      for (const pt of mod.points) {
-        if (!isPointVisible(pt)) continue;
-        const visited = new Set();
-        const walk = ids => {
-          for (const id of (ids || [])) {
-            if (visited.has(id) || !NODES[id]) continue;
-            visited.add(id);
-            counts[id]++;
-            if (NODES[id].deps) walk(NODES[id].deps);
-          }
-        };
-        walk(pt.deps);
+  // 递归获取某节点所有底层/前置依赖（按自底向上拓扑序去重）
+  function getAllAncestors(id) {
+    const visited = new Set();
+    const order = [];
+    function dfs(cur) {
+      const nd = GRAPH[cur];
+      if (!nd || !nd.deps) return;
+      for (const d of nd.deps) {
+        if (!visited.has(d) && GRAPH[d]) {
+          visited.add(d);
+          dfs(d);
+          order.push(d);
+        }
       }
     }
-    return counts;
+    dfs(id);
+    return order;
   }
 
-  // 一键复制给外部 AI 当老师（严格锁死深度与范围）
-  function copyPromptFor(title, scopeText, isPoint = false) {
-    const tierTxt = activeTier === 'basic' ? '绝对基础（保底30分）' : (activeTier === 'basic_mid' ? '基础+中档（目标稳拿110+，不考压轴）' : '高考全档位');
-    const prompt = isPoint
-      ? `我是广东新高考文科自学生，当前目标只攻【${tierTxt}】。\n请用大白话教我高考数学考点：【${title}】。\n要求：\n1. 严格限制在高中及以下范围，只讲【${tierTxt}】够用的核心套路，严禁讲大学原理或超纲偏怪技巧；\n2. 告诉我这类题“换汤不换药”的固定破题步骤（最多3步）和最容易算错的坑；\n3. 讲完后出 2 道符合我目标难度的精简小题考我，先不要直接给答案，等我回复后再批改。`
-      : `我是广东新高考文科自学生，正在补底层知识，当前目标只攻【${tierTxt}】。\n请用大白话教我这块底砖：【${title}】。\n掌握边界：${scopeText || '仅限高中基础和中档题够用的程度'}。\n要求：\n1. 只讲高中及以下够用的实战动作，禁止超纲拓展；\n2. 给 1 个最直观的例题演示；\n3. 最后出 2 道极短小练习检验我是否真会，先别给答案，等我做完发你。`;
-    const done = () => toast(`已复制「${title}」的提问，直接切去外部AI粘贴`);
+  // 计算当前档位下，每个节点往上支撑着哪些可见考点（正向解锁链）
+  function computeUnlockMap(tier = store.tier) {
+    const map = {};
+    ALL_IDS.forEach(id => { map[id] = []; });
+    for (const id of ALL_IDS) {
+      const nd = GRAPH[id];
+      if (!isExamNodeVisible(nd, tier)) continue;
+      const ancs = getAllAncestors(id);
+      for (const a of ancs) map[a].push(id);
+    }
+    return map;
+  }
+
+  // 核心导航算法：挑出此刻最划算先啃的 Top 3 抢分战役，并定位到当下立刻能上手的第一块垫脚石
+  function computeNextCampaigns() {
+    const unlockMap = computeUnlockMap(store.tier);
+    const candidates = ALL_IDS
+      .map(id => GRAPH[id])
+      .filter(nd => isExamNodeVisible(nd, store.tier) && getSt(nd.id) < 2);
+
+    const scored = candidates.map(target => {
+      const ancs = getAllAncestors(target.id);
+      const missAncs = ancs.filter(a => getSt(a) < 2);
+      // 找到最底层、自身前置已全绿、立刻可学的第一块垫脚石
+      let stepId = target.id;
+      if (missAncs.length > 0) {
+        const readyMiss = missAncs.filter(a => (GRAPH[a].deps || []).every(d => getSt(d) === 2));
+        readyMiss.sort((a, b) => (unlockMap[b].length - unlockMap[a].length) || (getSt(b) - getSt(a)));
+        stepId = readyMiss[0] || missAncs[0];
+      }
+      const totalStepsLeft = missAncs.length + 1;
+      const hubBonus = target.kind === 'hub' ? unlockMap[target.id].length * 0.9 : 0;
+      const yellowBonus = (getSt(target.id) === 1 || getSt(stepId) === 1) ? 4.5 : 0;
+      const stageWeight = (4 - target.stage) * 12;
+      const roiScore = stageWeight + ((target.scoreEst + hubBonus) / totalStepsLeft) * 4 + yellowBonus;
+      return {
+        target,
+        stepNode: GRAPH[stepId],
+        missCount: missAncs.length,
+        totalStepsLeft,
+        roiScore,
+        stepSupportCount: unlockMap[stepId]?.length || 0
+      };
+    });
+
+    scored.sort((a, b) => b.roiScore - a.roiScore);
+    return scored.slice(0, 3);
+  }
+
+  /* ==================== 7. 场景化防超纲外部 AI 家教指令生成器 ==================== */
+  function buildAiPrompt(id, mode = 'teach', customQuestion = '') {
+    const nd = GRAPH[id];
+    if (!nd) return '';
+    const tierDesc = store.tier === 'basic'
+      ? '破冰期·只抓绝对基础（保底50+分，中档偏难与压轴一律不碰）'
+      : (store.tier === 'basic_mid'
+        ? '主攻绝对基础+绝对中档（目标稳拿105–115分，所有压轴难题彻底放弃）'
+        : '全卷视野（仍以通俗实战破题为主）');
+
+    const weakDeps = (nd.deps || [])
+      .filter(d => getSt(d) < 2 && GRAPH[d])
+      .map(d => `${GRAPH[d].name}（当前${getSt(d) === 1 ? '刚听懂未稳' : '未学'}）`);
+
+    const examStr = nd.exams && nd.exams.length ? `近三年广东卷(新课标I卷)真题锚点：${nd.exams.join('、')}。\n` : '';
+    const weakStr = weakDeps.length
+      ? `⚠️ 我的前置薄弱提示：它底下的【${weakDeps.join('；')}】我还没完全掌握，讲到涉及这几步时请顺带用最直白的大白话垫一句，别跳步默认我会。\n`
+      : '';
+    const prefStr = store.aiPref ? `个人学习习惯补充：${store.aiPref}。\n` : '';
+    const askStr = customQuestion.trim() ? `\n我此刻具体卡住的地方是：「${customQuestion.trim()}」，请重点针对我这个卡点先讲透！\n` : '';
+
+    if (mode === 'test') {
+      return `我是2027届广东高考文科（历史类，考全国新课标I卷）自学生，正在验收数学知识点：【${nd.name}】。\n`
+        + `${examStr}`
+        + `请严格按下面规矩当我的【盲测考官】（防止我假学会）：\n`
+        + `1. 范围锁死：✅ 够用边界是「${nd.enough}」；⛔ 严禁触碰「${nd.stop}」，严禁超纲！\n`
+        + `2. 现在不要给我讲知识点、也不要给任何解题提示！请直接仿照 2024–2026 广东新课标I卷真题风格，出 2 道针对该点的精简测试题（第1题正考基础动作，第2题带一个常见易错小坑）。\n`
+        + `3. 出完题就停下，千万别直接给答案和解析！等我把草稿纸算出的结果发给你后，你再逐题批改并指出我有没有掉坑。`;
+    }
+
+    if (mode === 'review') {
+      return `我是2027届广东高考文科自学生（考新课标I卷，目标${tierDesc}）。\n`
+        + `【${nd.name}】这个点我两周前学过过关了，今天做【5分钟抗遗忘回炉抽查】。\n`
+        + `要求：\n`
+        + `1. 严守边界：「${nd.enough}」，绝对禁止涉及「${nd.stop}」。\n`
+        + `2. 请直接出 1 道最典型的高考同档变式小题考我（不要任何提示，先不给答案）。\n`
+        + `3. 等我回复答案后：如果我做对了，帮我用3句话极速复盘一下这个点的核心口诀；如果我卡住了，帮我诊断我是忘在了哪一步底层公式上。`;
+    }
+
+    // 默认 mode === 'teach'
+    return `我是2027届广东清远高考文科（历史类，考全国新课标I卷）数学自学生，基础较弱正在系统补漏，当前目标：【${tierDesc}】。\n`
+      + `请用最接地气的大白话教我这个${nd.kind === 'brick' ? '底层地基' : '高考考点'}：【${nd.name}】。\n`
+      + `${examStr}`
+      + `请你严格遵守以下铁律，不要超纲乱讲：\n`
+      + `1. ✅ 学到这儿就收手：${nd.enough}\n`
+      + `2. ⛔ 红牌禁区（一个字都别提）：${nd.stop}；严禁炫耀大学数学定理或竞赛偏怪技巧！\n`
+      + `${weakStr}${prefStr}${askStr}`
+      + `3. 请按三步教我：① 用人话讲清它的本质和“换汤不换药”的固定破题步骤（最多3步，计算别跳步）；② 带我一步步走一遍 1 道最贴近广东高考真题的例题，标出最容易算错的坑；③ 最后出 2 道同难度小练习考我（先别给答案，等我算完发你批改）。`;
+  }
+
+  function buildAidMicroPrompt(brickName, aidItem) {
+    return `我是正在补初高中数学衔接基础的高考文科自学生。\n`
+      + `我在学【${brickName}】时，卡在了底下这个${aidItem.tag}基础细节：【${aidItem.title}】（示例：${aidItem.expr.replace(/\\/g, '')}）。\n`
+      + `请只针对这一小步，用最浅显的${aidItem.tag}大白话和 2 个带具体数字的小例子在3分钟内教会我，不要扯高深概念，最后出 2 个口算级小式子让我练手确认真懂了（先别给答案）。`;
+  }
+
+  /* ==================== 8. 界面交互状态、剪贴板与定位跳转 ==================== */
+  const $ = id => document.getElementById(id);
+  let activeTab = 'map';
+  let searchQuery = '';
+  const openGroups = new Set(['stage_1', 'mod1', 'mod2']);
+  const openPeels = new Set();   // key: contextKey + '>' + nodeId
+  const openScopes = new Set();  // 展开查看够用/止损详情（主卡默认展示，嵌套按需或直接展示）
+  const openAids = new Set();    // 展开初/小急救暗格
+  const openUnlocks = new Set(); // 展开往上推解锁列表
+  let showAltCampaigns = false;
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+  }
+
+  function copyText(txt, okMsg) {
+    const finish = () => toast(okMsg || '已复制到剪贴板');
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(prompt).then(done).catch(() => fallbackCopy(prompt, done));
-    } else fallbackCopy(prompt, done);
+      navigator.clipboard.writeText(txt).then(finish).catch(() => fallbackCopy(txt, finish));
+    } else {
+      fallbackCopy(txt, finish);
+    }
   }
   function fallbackCopy(txt, cb) {
-    const ta = document.createElement('textarea'); ta.value = txt;
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-    document.body.removeChild(ta); cb();
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch {}
+    document.body.removeChild(ta);
+    if (cb) cb();
   }
 
-  /* ==================== 4. 页面渲染 ==================== */
-  function renderNodeTree(depIds, usage, depth = 1) {
-    return `<div class="tree-wrap">${depIds.map(id => {
-      const n = NODES[id]; if (!n) return '';
-      const st = getSt(id);
-      const hasSub = n.deps && n.deps.length > 0;
-      const expanded = openNodes.has(id);
-      const subLeaves = hasSub ? [...collectLeaves(n.deps)] : [];
-      const missSub = subLeaves.filter(k => getSt(k) < 2).length;
-      const readyTag = (hasSub && st < 2 && missSub === 0) ? `<span class="pill ready">底砖齐了·可攻克</span>` : '';
-      return `
-        <div class="node-box ${hasSub ? '' : 'leaf'} ${st === 2 ? 'is-done' : ''}">
-          <div class="row-between">
-            <div class="row-gap">
-              <span class="pill">${hasSub ? '第'+depth+'层招式' : '最底层砖块'}</span>
-              <strong style="font-size:12.5px">${n.name}</strong>
-              <span class="pill roi">管着 ${usage[id] || 0} 个考点</span>
-              ${readyTag}
-            </div>
-            <div class="row-gap">
-              <button class="st-btn st-${st}" data-act="cycle" data-id="${id}">${stLabel(st)}</button>
-              <button class="copy-btn" data-act="copy-node" data-id="${id}">复制给AI</button>
-              ${hasSub ? `<button class="sm" data-act="toggle-node" data-id="${id}">${expanded ? '收起 ▲' : `再往下剥(${missSub}红/黄) ▼`}</button>` : ''}
-            </div>
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', store.theme);
+    $('themeToggleBtn').textContent = store.theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function switchTab(tabName) {
+    activeTab = tabName;
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tabName));
+    if (tabName === 'backup') refreshPasscodePreview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function jumpToNode(id) {
+    const nd = GRAPH[id];
+    if (!nd) return;
+    searchQuery = '';
+    if ($('searchInput')) $('searchInput').value = '';
+
+    if (nd.kind === 'brick') {
+      store.brickFilter = 'all';
+      switchTab('bricks');
+      renderAll();
+    } else {
+      if (nd.tier === 'mid' && store.tier === 'basic') store.tier = 'basic_mid';
+      if (nd.tier === 'hard' && store.tier !== 'all') store.tier = 'all';
+      switchTab('map');
+      if (store.mapMode === 'stages') openGroups.add('stage_' + nd.stage);
+      else openGroups.add(nd.modId);
+      renderAll();
+    }
+
+    requestAnimationFrame(() => {
+      const targetEl = document.querySelector(`[data-card-anchor="${id}"]`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.classList.add('flash-focus');
+        setTimeout(() => targetEl.classList.remove('flash-focus'), 2200);
+      }
+    });
+  }
+
+  /* ==================== 9. 状态变更 & 底部防假学会验货抽屉 / AI定制抽屉 ==================== */
+  function setNodeStatus(id, newStatus, isRefreshReview = false) {
+    const prev = store.nodes[id];
+    if (newStatus === 0) {
+      delete store.nodes[id];
+    } else if (newStatus === 1) {
+      store.nodes[id] = { s: 1, t: Date.now(), r: 0 };
+    } else if (newStatus === 2) {
+      const nextR = isRefreshReview ? Math.min(15, (prev?.r || 0) + 1) : (prev?.s === 2 ? (prev.r || 0) : 0);
+      store.nodes[id] = { s: 2, t: Date.now(), r: nextR };
+    }
+    persistStore(true);
+    renderAll();
+  }
+
+  function closeSheet() {
+    $('sheetMask').classList.remove('open');
+    $('sheetPanel').innerHTML = '';
+  }
+
+  function handleStatusClick(id) {
+    const nd = GRAPH[id];
+    if (!nd) return;
+    const st = getSt(id);
+    if (st === 0) {
+      setNodeStatus(id, 1);
+      toast(`已标为 🟡刚听懂！记得点「📝盲测考我」做对题再升绿灯`);
+      return;
+    }
+    openStatusSheet(id);
+  }
+
+  function openStatusSheet(id) {
+    const nd = GRAPH[id];
+    if (!nd) return;
+    const fresh = getFreshInfo(id);
+    const missDeps = (nd.deps || []).filter(d => getSt(d) < 2 && GRAPH[d]);
+
+    if (fresh.s === 1) {
+      const depWarnHtml = missDeps.length
+        ? `<div class="scope-stop">⚠️ 提醒：它底下还有 <b>${missDeps.length}</b> 个前置节点未点绿（${missDeps.map(d => esc(GRAPH[d].name)).join('、')}）。若做真题仍顺畅可直接升绿，若卡壳建议先往下剥！</div>`
+        : '';
+      $('sheetPanel').innerHTML = `
+        <div class="sheet-handle"></div>
+        <div class="row-between">
+          <span class="pill warn">🟡 防假学会 · 升绿灯验货把关</span>
+          <button class="sm" data-sheet-act="close">关闭</button>
+        </div>
+        <h3>${esc(nd.name)}</h3>
+        <div class="tip-block"><b>📝 脱稿过关硬标准：</b><br>${fmt(nd.verify)}</div>
+        ${depWarnHtml}
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px">
+          <button class="primary" style="min-height:42px;font-size:13.5px" data-sheet-act="to-green" data-id="${id}">
+            ✅ 已脱稿达标 → 点亮 🟢 真题稳拿（同步全站）
+          </button>
+          <button class="soft-amber" style="min-height:40px" data-sheet-act="copy-test" data-id="${id}">
+            📝 还没盲测 · 先复制【盲测考我令】去外部AI验货
+          </button>
+          <button style="min-height:38px;color:var(--red-ink)" data-sheet-act="to-red" data-id="${id}">
+            🔴 其实没吃透 · 退回未攻克
+          </button>
+        </div>
+      `;
+    } else {
+      const nextInterval = fresh.r === 0 ? 30 : 60;
+      const freshBanner = fresh.dueReview
+        ? `<div class="scope-stop">🔄 已满 ${fresh.ageDays} 天到达回炉期！建议花 5 分钟抽查 1 题防止遗忘。</div>`
+        : `<div class="scope-enough">🟢 状态健康：已稳拿 ${fresh.ageDays} 天（第 ${(fresh.r || 0) + 1} 轮保鲜中，距下次抽查还有 <b>${fresh.daysLeft}</b> 天）${fresh.isSolid ? ' · 💎 已形成肌肉记忆' : ''}</div>`;
+      $('sheetPanel').innerHTML = `
+        <div class="sheet-handle"></div>
+        <div class="row-between">
+          <span class="pill basic">🟢 绿灯保鲜与防误触管理</span>
+          <button class="sm" data-sheet-act="close">关闭</button>
+        </div>
+        <h3>${esc(nd.name)}</h3>
+        ${freshBanner}
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px">
+          <button class="primary" style="min-height:42px" data-sheet-act="refresh-green" data-id="${id}">
+            ✨ 刚抽查做对 · 刷新保鲜期（延长至 ${nextInterval} 天）
+          </button>
+          <button class="soft-accent" style="min-height:40px" data-sheet-act="copy-review" data-id="${id}">
+            🔄 复制【5分钟回炉抽查令】去外部AI测1题
+          </button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="soft-amber" data-sheet-act="to-yellow" data-id="${id}">🟡 生疏了·退回刚听懂</button>
+            <button style="color:var(--red-ink)" data-sheet-act="to-red" data-id="${id}">🔴 忘了·退回未攻克</button>
           </div>
-          <div class="scope-txt">${n.scope}</div>
-          ${hasSub && expanded ? renderNodeTree(n.deps, usage, depth + 1) : ''}
+        </div>
+      `;
+    }
+    $('sheetMask').classList.add('open');
+  }
+
+  function openAiCustomSheet(id) {
+    const nd = GRAPH[id];
+    if (!nd) return;
+    $('sheetPanel').innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="row-between">
+        <span class="pill mid">🤖 外部 AI 精准追问舱（严锁考纲防超纲）</span>
+        <button class="sm" data-sheet-act="close">关闭</button>
+      </div>
+      <h3>${esc(nd.name)}</h3>
+      <div class="muted">可以写一句你具体哪一步没看懂（留空也行），复制后直接粘贴给豆包 / DeepSeek / Kimi / ChatGPT：</div>
+      <input id="sheetCustomAsk" class="search-input" type="text" placeholder="例如：为什么分母不能直接乘过去？/ 帮我画个最直观的例子…">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="primary" data-sheet-act="custom-copy" data-mode="teach" data-id="${id}">📖 复制「从零教我」</button>
+        <button class="soft-amber" data-sheet-act="custom-copy" data-mode="test" data-id="${id}">📝 复制「盲测考我」</button>
+      </div>
+      <details style="font-size:12px;color:var(--muted)">
+        <summary style="cursor:pointer;font-weight:600">👁️ 预览自动生成的防超纲提示词</summary>
+        <pre id="sheetPromptPreview" style="white-space:pre-wrap;background:var(--card-nested);padding:9px;border-radius:8px;border:1px solid var(--border);margin-top:6px;font-family:inherit;color:var(--ink-2)">${esc(buildAiPrompt(id, 'teach', ''))}</pre>
+      </details>
+    `;
+    $('sheetMask').classList.add('open');
+    const inp = $('sheetCustomAsk');
+    if (inp) {
+      inp.addEventListener('input', () => {
+        const pre = $('sheetPromptPreview');
+        if (pre) pre.textContent = buildAiPrompt(id, 'teach', inp.value);
+      });
+    }
+  }
+
+  /* ==================== 10. 组件渲染：状态按钮、急救暗格、剥洋葱树与知识卡片 ==================== */
+  function stLabelHtml(id) {
+    const f = getFreshInfo(id);
+    if (f.s === 0) return '🔴 未攻克';
+    if (f.s === 1) return f.staleYellow ? '🟡 待验货!' : '🟡 刚听懂';
+    if (f.dueReview) return '🟢 待回炉🔄';
+    if (f.isSolid) return '🟢 稳拿💎';
+    return '🟢 已稳拿';
+  }
+
+  function tierPillHtml(nd) {
+    if (nd.kind === 'brick') return `<span class="pill">地基砖</span>`;
+    if (nd.tier === 'basic') return `<span class="pill basic">基础</span>`;
+    if (nd.tier === 'mid') return `<span class="pill mid">中档</span>`;
+    return `<span class="pill hard">压轴</span>`;
+  }
+
+  function renderAidDrawer(nd, ctxKey) {
+    if (!nd.aid || !nd.aid.length) return '';
+    const aidKey = ctxKey + ':aid:' + nd.id;
+    const isOpen = openAids.has(aidKey);
+    return `
+      <div>
+        <button class="sm" data-act="toggle-aid" data-key="${esc(aidKey)}">
+          🩹 ${isOpen ? '收起初/小急救包 ▲' : `还卡壳？掀开初/小急救包 (${nd.aid.length}条微病根) ▼`}
+        </button>
+        ${isOpen ? `
+          <div class="aid-drawer" style="margin-top:6px">
+            <div class="muted" style="font-size:11.5px">💡 扫一眼就会的直接跳过（不占总进度负担）；哪条真忘了点右边单补那一小步：</div>
+            ${nd.aid.map((item, idx) => `
+              <div class="aid-item">
+                <div class="row-between">
+                  <div class="row-gap">
+                    <span class="pill warn">${esc(item.tag)}</span>
+                    <strong>${esc(item.title)}</strong>
+                  </div>
+                  <button class="sm soft-accent" data-act="copy-aid" data-id="${nd.id}" data-idx="${idx}">问AI补这步</button>
+                </div>
+                <div class="formula-box" style="padding:5px 8px;font-size:13px">${tex(item.expr)}</div>
+                <div class="muted" style="color:var(--ink-2)">${fmt(item.note)}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  // 递归向下剥洋葱树（带跨模块撞车指路牌 + 防环保护）
+  function renderOnionTree(depIds, hostModId, unlockMap, ctxPrefix, seen = new Set()) {
+    if (!depIds || !depIds.length) return '';
+    return `<div class="onion-tree">${depIds.map(depId => {
+      const nd = GRAPH[depId];
+      if (!nd || seen.has(depId)) return '';
+      const nextSeen = new Set(seen);
+      nextSeen.add(depId);
+
+      const st = getSt(depId);
+      const hasSub = nd.deps && nd.deps.length > 0;
+      const peelKey = ctxPrefix + '>' + depId;
+      const expanded = openPeels.has(peelKey);
+      const missSub = hasSub ? getAllAncestors(depId).filter(a => getSt(a) < 2).length : 0;
+      const isCrossHub = nd.kind === 'hub' && hostModId && nd.modId && nd.modId !== hostModId;
+      const homeMod = nd.modId ? MOD_MAP[nd.modId] : null;
+      const supportCnt = unlockMap[depId]?.length || 0;
+
+      return `
+        <div class="onion-node ${st === 2 ? 'is-green' : ''}">
+          <div class="node-title-row">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div class="row-gap">
+                ${tierPillHtml(nd)}
+                ${nd.kind === 'hub' ? `<span class="pill hub">🔗 枢纽 · 撑${supportCnt}处</span>` : `<span class="pill">撑${supportCnt}处考点</span>`}
+                ${(hasSub && st < 2 && missSub === 0) ? `<span class="pill ready">前置已齐</span>` : ''}
+              </div>
+              <strong style="font-size:13.5px;line-height:1.38">${esc(nd.name)}</strong>
+            </div>
+            <button class="st-btn st-${st}" data-act="status" data-id="${depId}">${stLabelHtml(depId)}</button>
+          </div>
+
+          ${isCrossHub && st < 2 && homeMod ? `
+            <div class="hub-callout">
+              <span>🔗 <b>跨模块撞车提示</b>：此点在【${homeMod.num}. ${esc(homeMod.name)}】第一层直接考 <b>${nd.scoreEst}+分</b>，且支援全卷 ${supportCnt} 处！</span>
+              <button class="sm soft-hub" data-act="jump" data-id="${depId}">↗ 去本家顺手拿分</button>
+            </div>
+          ` : ''}
+
+          ${nd.formula ? `<div class="formula-box" style="font-size:13px;padding:5px 8px">${tex(nd.formula)}</div>` : ''}
+          <div class="scope-grid">
+            <div class="scope-enough"><b>✅ 够用线：</b>${fmt(nd.enough)}</div>
+            <div class="scope-stop"><b>⛔ 止损线：</b>${fmt(nd.stop)}</div>
+          </div>
+
+          <div class="action-bar">
+            <button class="sm soft-accent" data-act="copy-ai" data-mode="teach" data-id="${depId}">📖 AI教我</button>
+            <button class="sm soft-amber" data-act="copy-ai" data-mode="test" data-id="${depId}">📝 盲测考我</button>
+            <button class="sm" data-act="open-ai-cabin" data-id="${depId}">💬 追问</button>
+            ${hasSub ? `
+              <button class="sm ${expanded ? 'soft-accent' : ''}" data-act="toggle-peel" data-key="${esc(peelKey)}">
+                ${expanded ? '收起更底层 ▲' : `🧅 再往下剥${missSub ? `(缺${missSub})` : '(全绿)'} ▼`}
+              </button>
+            ` : ''}
+          </div>
+
+          ${renderAidDrawer(nd, peelKey)}
+          ${hasSub && expanded ? renderOnionTree(nd.deps, hostModId, unlockMap, peelKey, nextSeen) : ''}
         </div>
       `;
     }).join('')}</div>`;
   }
 
-  function renderAll() {
-    const usage = computeUsageCounts();
+  // 主知识节点卡片（用于作战地图与地基总库）
+  function renderMainNodeCard(nd, unlockMap, ctxPrefix, showModuleTag = false) {
+    const st = getSt(nd.id);
+    const fresh = getFreshInfo(nd.id);
+    const hasDeps = nd.deps && nd.deps.length > 0;
+    const allAncs = hasDeps ? getAllAncestors(nd.id) : [];
+    const missAncs = allAncs.filter(a => getSt(a) < 2);
+    const peelKey = ctxPrefix + ':' + nd.id;
+    const peelOpen = openPeels.has(peelKey);
+    const unlockKey = ctxPrefix + ':unlock:' + nd.id;
+    const unlockOpen = openUnlocks.has(unlockKey);
+    const unlocks = unlockMap[nd.id] || [];
+    const homeMod = nd.modId ? MOD_MAP[nd.modId] : null;
 
-    // 顶部档位说明与总进度
-    const visPts = MODULES.flatMap(m => m.points).filter(isPointVisible);
-    const donePts = visPts.filter(p => getSt(p.id) === 2).length;
-    const leafIds = Object.keys(NODES).filter(k => (!NODES[k].deps || !NODES[k].deps.length) && usage[k] > 0);
-    const doneLeaves = leafIds.filter(k => getSt(k) === 2).length;
-    $('summaryStats').innerHTML = `
-      <span class="pill basic">考点通关 ${donePts}/${visPts.length}</span>
-      <span class="pill mid">底砖点绿 ${doneLeaves}/${leafIds.length}</span>
-    `;
-    $('tierNote').textContent = activeTier === 'basic'
-      ? '已隐藏全部中档与压轴题，只留 25–30 分送分基石。'
-      : (activeTier === 'basic_mid'
-        ? '已按目标自动隐藏「绝对压轴」与第10模块，眼前就是决定 110+ 的核心基本盘。'
-        : '全开模式：已展示全部 10 大模块（含 35–45 分压轴攻坚区）。');
+    return `
+      <article class="node-card ${st === 2 ? 'is-green' : (st === 1 ? 'is-yellow' : '')}" data-card-anchor="${nd.id}">
+        <div class="row-gap">
+          ${tierPillHtml(nd)}
+          ${nd.scoreEst ? `<span class="pill exam">权重 ~${nd.scoreEst}分</span>` : ''}
+          ${showModuleTag && homeMod ? `<span class="pill">模块${homeMod.num}·${esc(homeMod.name)}</span>` : ''}
+          ${nd.kind === 'hub' ? `<span class="pill hub">🔗 跨模块枢纽 · 支援${unlocks.length}处</span>` : (nd.kind === 'brick' ? `<span class="pill hub">🧱 托举全卷 ${unlocks.length} 个考点</span>` : '')}
+          ${(st < 2 && hasDeps && missAncs.length === 0) ? `<span class="pill ready">✨ 底砖全绿·直接拿分</span>` : ''}
+          ${fresh.staleYellow ? `<span class="pill warn">⏳ 听懂满${fresh.ageDays}天·快盲测</span>` : ''}
+          ${fresh.dueReview ? `<span class="pill warn">🔄 满${fresh.ageDays}天·待5分钟回炉</span>` : ''}
+        </div>
 
-    // 1. 置顶 Top 3 最划算底砖
-    const topLeaves = leafIds
-      .filter(k => getSt(k) < 2)
-      .sort((a, b) => (usage[b] - usage[a]) || (getSt(a) - getSt(b)))
-      .slice(0, 3);
-    if (!topLeaves.length) {
-      $('topRoiWrap').innerHTML = `<div style="margin-top:8px;color:#4ade80;font-weight:700;font-size:13px">🎉 当前档位下的所有底层砖块已经全部点绿！直接去刷真题点亮上方考点吧。</div>`;
-    } else {
-      $('topRoiWrap').innerHTML = topLeaves.map((id, idx) => {
-        const n = NODES[id], st = getSt(id);
-        return `
-          <div class="roi-item">
-            <div class="row-between">
-              <div class="row-gap">
-                <span class="pill roi">推荐 #${idx + 1} · 管着 ${usage[id]} 个考点</span>
-                <strong style="font-size:13.5px">${n.name}</strong>
-              </div>
-              <div class="row-gap">
-                <button class="st-btn st-${st}" data-act="cycle" data-id="${id}">${stLabel(st)}</button>
-                <button class="copy-btn" data-act="copy-node" data-id="${id}">复制给AI当老师</button>
-              </div>
-            </div>
-            <div class="scope-txt">${n.scope}</div>
+        <div class="node-title-row">
+          <div class="node-title">${esc(nd.name)}</div>
+          <button class="st-btn st-${st}" data-act="status" data-id="${nd.id}">${stLabelHtml(nd.id)}</button>
+        </div>
+
+        ${nd.exams && nd.exams.length ? `
+          <div class="row-gap">
+            <span class="muted" style="font-size:11.5px;font-weight:700">广东真卷锚点：</span>
+            ${nd.exams.map(x => `<span class="pill exam">${esc(x)}</span>`).join('')}
           </div>
+        ` : ''}
+
+        ${nd.formula ? `<div class="formula-box">${tex(nd.formula)}</div>` : ''}
+
+        <div class="tip-block"><b>💡 套路看穿：</b>${fmt(nd.tip)}</div>
+
+        <div class="scope-grid">
+          <div class="scope-enough"><b>✅ 学到这儿就收手：</b>${fmt(nd.enough)}</div>
+          <div class="scope-stop"><b>⛔ 见到立刻划走：</b>${fmt(nd.stop)}</div>
+        </div>
+
+        <div class="action-bar">
+          <button class="sm primary" data-act="copy-ai" data-mode="teach" data-id="${nd.id}">📖 AI从零教我</button>
+          ${st === 2
+            ? `<button class="sm soft-accent" data-act="copy-ai" data-mode="review" data-id="${nd.id}">🔄 5分钟回炉令</button>`
+            : `<button class="sm soft-amber" data-act="copy-ai" data-mode="test" data-id="${nd.id}">📝 盲测考我(防假会)</button>`
+          }
+          <button class="sm" data-act="open-ai-cabin" data-id="${nd.id}">💬 卡壳追问</button>
+          ${hasDeps ? `
+            <button class="sm ${peelOpen ? 'soft-accent' : ''}" data-act="toggle-peel" data-key="${esc(peelKey)}">
+              ${peelOpen ? '收起底层病根 ▲' : `🧅 往下挖病根 ${missAncs.length ? `(缺${missAncs.length})` : '(全绿)'} ▼`}
+            </button>
+          ` : ''}
+          ${unlocks.length > 0 ? `
+            <button class="sm soft-hub" data-act="toggle-unlock" data-key="${esc(unlockKey)}">
+              🎯 往上推能解锁 (${unlocks.length}) ${unlockOpen ? '▲' : '▼'}
+            </button>
+          ` : ''}
+        </div>
+
+        ${renderAidDrawer(nd, peelKey)}
+
+        ${unlockOpen && unlocks.length ? `
+          <div class="unlock-box">
+            <div style="font-weight:700;color:var(--accent)">🎯 把它点绿后，直接为下面这些高考得分点铺平道路：</div>
+            <div class="row-gap">
+              ${unlocks.map(uid => {
+                const u = GRAPH[uid];
+                const ust = getSt(uid);
+                return `<button class="sm" data-act="jump" data-id="${uid}">${ust === 2 ? '🟢' : (ust === 1 ? '🟡' : '🔴')} ${esc(u.name)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${hasDeps && peelOpen ? renderOnionTree(nd.deps, nd.modId, unlockMap, peelKey, new Set([nd.id])) : ''}
+      </article>
+    `;
+  }
+
+  /* ==================== 11. 全站四大分页总渲染 ==================== */
+  function estimateCurrentScores() {
+    let solidScore = 0, potentialScore = 0, targetCeiling = 0;
+    for (const id of ALL_IDS) {
+      const nd = GRAPH[id];
+      if (!nd || nd.kind === 'brick') continue;
+      if (isExamNodeVisible(nd, store.tier)) targetCeiling += nd.scoreEst;
+      const st = getSt(id);
+      if (st === 2) { solidScore += nd.scoreEst; potentialScore += nd.scoreEst; }
+      else if (st === 1) { potentialScore += nd.scoreEst * 0.55; }
+    }
+    // 加上合理多选单选保底策略分（当基础有一定积累时）
+    const stratBonus = solidScore >= 35 ? 4 : (solidScore >= 15 ? 2 : 0);
+    return {
+      solid: Math.min(150, Math.round(solidScore)),
+      potential: Math.min(150, Math.round(potentialScore + stratBonus)),
+      ceiling: targetCeiling
+    };
+  }
+
+  function renderHeaderAndAlerts(unlockMap) {
+    document.querySelectorAll('[data-tier]').forEach(b => b.classList.toggle('on', b.dataset.tier === store.tier));
+    document.querySelectorAll('[data-mapmode]').forEach(b => b.classList.toggle('on', b.dataset.mapmode === store.mapMode));
+    document.querySelectorAll('[data-brickfilter]').forEach(b => b.classList.toggle('on', b.dataset.brickfilter === store.brickFilter));
+
+    const visExams = ALL_IDS.map(id => GRAPH[id]).filter(nd => isExamNodeVisible(nd, store.tier));
+    const greenExams = visExams.filter(nd => getSt(nd.id) === 2).length;
+    const yellowExams = visExams.filter(nd => getSt(nd.id) === 1).length;
+    const bricks = ALL_IDS.map(id => GRAPH[id]).filter(nd => nd.kind === 'brick');
+    const greenBricks = bricks.filter(nd => getSt(nd.id) === 2).length;
+
+    const est = estimateCurrentScores();
+    const totalUnits = visExams.length + bricks.length;
+    const doneUnits = greenExams + greenBricks + yellowExams * 0.4;
+    const pct = Math.min(100, Math.round((doneUnits / Math.max(1, totalUnits)) * 100));
+
+    $('headerStats').innerHTML = `
+      <span class="pill basic">🟢 考点稳拿 ${greenExams}/${visExams.length}</span>
+      <span class="pill mid">🧱 地基点绿 ${greenBricks}/${bricks.length}</span>
+      ${yellowExams ? `<span class="pill warn">🟡 待验货 ${yellowExams}</span>` : ''}
+    `;
+    $('headerScoreEst').textContent = `当前稳拿 ~${est.solid}分 / 目标盘 ${est.ceiling}分`;
+    $('headerProgressBar').style.width = pct + '%';
+
+    $('tierBannerNote').textContent = store.tier === 'basic'
+      ? '破冰视角：已隐藏所有中档与压轴，只留 12 个短平快送分考点（含被旧指南误藏的切线、离心率、体积、列联表，共约 54 分）。'
+      : (store.tier === 'basic_mid'
+        ? '黄金110+视角：已按同一把难度尺砍掉全部 34 分压轴题，保留 116 分基础+中档基本盘（含第19题第1问白捡4分术）。'
+        : '全卷鸟瞰视角：已展开全部 150 分考点（第 4 阶压轴区仅作排雷识别，文科冲110+无需花时间攻克）。');
+
+    // 抗遗忘回炉与滞留黄灯雷达
+    const dueReviews = ALL_IDS.filter(id => getFreshInfo(id).dueReview && (GRAPH[id].kind === 'brick' || isExamNodeVisible(GRAPH[id])));
+    const staleYellows = ALL_IDS.filter(id => getFreshInfo(id).staleYellow && (GRAPH[id].kind === 'brick' || isExamNodeVisible(GRAPH[id])));
+    const alertCount = dueReviews.length + staleYellows.length;
+    const badge = $('reviewBadgeDot');
+    badge.textContent = alertCount;
+    badge.classList.toggle('show', alertCount > 0);
+
+    if (alertCount > 0) {
+      const items = [...dueReviews.slice(0, 2), ...staleYellows.slice(0, 2)];
+      $('reviewAlertWrap').innerHTML = `
+        <div class="notice-strip">
+          <div><b>⏰ 防遗忘 & 防假学会雷达：</b>你有 ${dueReviews.length ? `<b>${dueReviews.length}</b> 个绿灯到保鲜期需 5 分钟抽查` : ''}${dueReviews.length && staleYellows.length ? '、' : ''}${staleYellows.length ? `<b>${staleYellows.length}</b> 个黄灯满3天未盲测验货` : ''}：</div>
+          <div class="row-gap">
+            ${items.map(id => `<button class="sm" style="background:var(--card)" data-act="status" data-id="${id}">${stLabelHtml(id)} · ${esc(GRAPH[id].name)}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      $('reviewAlertWrap').innerHTML = '';
+    }
+
+    // 备份防丢温和提醒
+    const needBackupWarn = (store.changesSinceBackup || 0) >= 6;
+    $('backupBadgeDot').classList.toggle('show', needBackupWarn);
+    if (needBackupWarn) {
+      $('backupAlertWrap').innerHTML = `
+        <div class="notice-strip" style="background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)">
+          <div class="row-between">
+            <span>💾 你已连续更新 <b>${store.changesSinceBackup}</b> 次进度未备份，花 2 秒复制一行口令存备忘录防丢吧！</span>
+            <button class="sm primary" data-act="quick-copy-code">一键复制存档口令</button>
+          </div>
+        </div>
+      `;
+    } else {
+      $('backupAlertWrap').innerHTML = '';
+    }
+  }
+
+  function renderNextCommandCard(unlockMap) {
+    const box = $('nextCommandCard');
+    const campaigns = computeNextCampaigns();
+    if (!campaigns.length) {
+      box.innerHTML = `
+        <div class="row-between">
+          <h2>🎉 当前目标档位已全部点亮绿灯！</h2>
+          <span class="pill basic">通关达成</span>
+        </div>
+        <div class="muted" style="margin-top:6px">现在只需定期跟随「回炉雷达」抽查保鲜，并按「考场沙盘」的 19 题时间分配纪律套卷练手即可稳稳收分！</div>
+      `;
+      return;
+    }
+
+    const top = campaigns[0];
+    const tMod = MOD_MAP[top.target.modId];
+    const isDirect = top.stepNode.id === top.target.id;
+    const stepSt = getSt(top.stepNode.id);
+
+    box.innerHTML = `
+      <div class="row-between">
+        <div>
+          <span class="pill mid">🧭 此刻唯一最优指令 · 不用纠结先学谁</span>
+          <h2 style="margin-top:5px">锁定抢分战役：${esc(top.target.name)}</h2>
+        </div>
+        <span class="pill basic">拿稳 ~${top.target.scoreEst}分</span>
+      </div>
+      <div class="muted" style="margin-top:3px">
+        所属：模块${tMod.num}·${esc(tMod.name)} ${top.target.exams?.length ? `（真卷：${esc(top.target.exams.join(' / '))}）` : ''}
+      </div>
+
+      <div class="cmd-target-box">
+        <div class="cmd-step-banner">
+          ${isDirect
+            ? `✨ 前置底砖已全部点绿！现在直接攻克这道真题套路本身：`
+            : `👣 离拿分还差 ${top.missCount} 块垫脚石 → 此刻第一步先啃这块最划算的底砖（同时托举全卷 ${top.stepSupportCount} 处考点）：`
+          }
+        </div>
+        <div class="node-title-row">
+          <div>
+            <div class="row-gap" style="margin-bottom:3px">
+              ${tierPillHtml(top.stepNode)}
+              ${top.stepNode.kind === 'hub' ? `<span class="pill hub">🔗 跨模块枢纽</span>` : ''}
+            </div>
+            <strong style="font-size:14.5px">${esc(top.stepNode.name)}</strong>
+          </div>
+          <button class="st-btn st-${stepSt}" data-act="status" data-id="${top.stepNode.id}">${stLabelHtml(top.stepNode.id)}</button>
+        </div>
+        ${top.stepNode.formula ? `<div class="formula-box" style="font-size:13.2px;padding:6px 9px">${tex(top.stepNode.formula)}</div>` : ''}
+        <div class="scope-enough" style="font-size:12px"><b>✅ 够用收手线：</b>${fmt(top.stepNode.enough)}</div>
+        <div class="action-bar">
+          <button class="sm primary" data-act="copy-ai" data-mode="teach" data-id="${top.stepNode.id}">📖 复制给AI教我这一步</button>
+          <button class="sm soft-amber" data-act="copy-ai" data-mode="test" data-id="${top.stepNode.id}">📝 盲测考我</button>
+          <button class="sm" data-act="jump" data-id="${top.target.id}">📍 在地图中定位</button>
+        </div>
+      </div>
+
+      ${campaigns.length > 1 ? `
+        <div style="margin-top:8px">
+          <button class="sm" data-act="toggle-alt-cmd">${showAltCampaigns ? '收起备选路线 ▲' : `不想先啃这个？看第 2、3 顺位高性价比路线 ▼`}</button>
+          ${showAltCampaigns ? `
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:7px">
+              ${campaigns.slice(1).map((c, i) => `
+                <div class="row-between" style="background:var(--card-nested);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12.2px">
+                  <div>
+                    <span class="pill">备选 #${i + 2}</span>
+                    <b>${esc(c.target.name)}</b>（~${c.target.scoreEst}分 · ${c.missCount === 0 ? '底砖已齐' : `先补：${esc(c.stepNode.name)}`}）
+                  </div>
+                  <button class="sm soft-accent" data-act="jump" data-id="${c.target.id}">去这里</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function matchesSearch(nd, q) {
+    if (!q) return true;
+    const hay = [
+      nd.name, nd.tip, nd.enough, nd.stop, nd.formula,
+      ...(nd.exams || []),
+      ...(nd.aid || []).flatMap(a => [a.title, a.note])
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  }
+
+  function renderMapContent(unlockMap) {
+    const wrap = $('mapContentWrap');
+    const q = searchQuery.trim().toLowerCase();
+
+    if (q) {
+      const matched = ALL_IDS.map(id => GRAPH[id]).filter(nd => matchesSearch(nd, q));
+      if (!matched.length) {
+        wrap.innerHTML = `<div class="card muted" style="text-align:center;padding:24px">未搜到包含「${esc(searchQuery)}」的考点或初小病根，试试搜：切线、离心率、通分、法向量、正态、26年…</div>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="muted" style="padding:0 4px">🔍 共找到 <b>${matched.length}</b> 个匹配节点（含考点、跨模块枢纽与底层砖块）：</div>
+        ${matched.map(nd => renderMainNodeCard(nd, unlockMap, 'search', true)).join('')}
+      `;
+      return;
+    }
+
+    if (store.mapMode === 'stages') {
+      const visStages = STAGES.filter(stg => ALL_IDS.some(id => GRAPH[id].stage === stg.id && isExamNodeVisible(GRAPH[id])));
+      wrap.innerHTML = visStages.map(stg => {
+        const pts = ALL_IDS.map(id => GRAPH[id]).filter(nd => nd.stage === stg.id && isExamNodeVisible(nd));
+        const doneCnt = pts.filter(p => getSt(p.id) === 2).length;
+        const stageScore = pts.reduce((s, p) => s + (p.scoreEst || 0), 0);
+        const doneScore = pts.reduce((s, p) => s + (getSt(p.id) === 2 ? (p.scoreEst || 0) : 0), 0);
+        const pct = Math.round((doneCnt / Math.max(1, pts.length)) * 100);
+        const gKey = 'stage_' + stg.id;
+        const isOpen = openGroups.has(gKey);
+        return `
+          <section class="group-card">
+            <div class="group-head" data-act="toggle-group" data-key="${gKey}">
+              <div class="row-between">
+                <span class="pill ${stg.id === 1 ? 'basic' : (stg.id === 4 ? 'hard' : 'mid')}">${esc(stg.badge)}</span>
+                <span class="muted" style="font-weight:700">${doneCnt}/${pts.length} 通关 · 已拿 ~${doneScore}/${stageScore}分 ${isOpen ? '▲' : '▼'}</span>
+              </div>
+              <h3>${esc(stg.name)}</h3>
+              <div class="muted" style="font-size:12px">${esc(stg.desc)}</div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>
+            ${isOpen ? `<div class="group-body">${pts.map(nd => renderMainNodeCard(nd, unlockMap, gKey, true)).join('')}</div>` : ''}
+          </section>
+        `;
+      }).join('');
+    } else {
+      const visMods = MODULES.filter(m => ALL_IDS.some(id => GRAPH[id].modId === m.id && isExamNodeVisible(GRAPH[id])));
+      wrap.innerHTML = visMods.map(mod => {
+        const pts = ALL_IDS.map(id => GRAPH[id]).filter(nd => nd.modId === mod.id && isExamNodeVisible(nd));
+        const doneCnt = pts.filter(p => getSt(p.id) === 2).length;
+        const modAncs = new Set();
+        pts.forEach(p => getAllAncestors(p.id).forEach(a => modAncs.add(a)));
+        const missAncCnt = [...modAncs].filter(a => getSt(a) < 2).length;
+        const pct = Math.round((doneCnt / Math.max(1, pts.length)) * 100);
+        const isOpen = openGroups.has(mod.id);
+        return `
+          <section class="group-card">
+            <div class="group-head" data-act="toggle-group" data-key="${mod.id}">
+              <div class="row-between">
+                <div class="row-gap">
+                  <span class="pill">${esc(mod.group)}</span>
+                  <h3>${mod.num}. ${esc(mod.name)}</h3>
+                </div>
+                <div class="row-gap">
+                  ${missAncCnt === 0 ? `<span class="pill basic">底砖已齐</span>` : `<span class="pill warn">缺${missAncCnt}前置</span>`}
+                  <span class="muted">${isOpen ? '▲' : '▼'}</span>
+                </div>
+              </div>
+              <div class="row-between muted" style="font-size:12px">
+                <span>${esc(mod.slot)}</span>
+                <span>考点 ${doneCnt}/${pts.length} (${pct}%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>
+            ${isOpen ? `<div class="group-body">${pts.map(nd => renderMainNodeCard(nd, unlockMap, mod.id, false)).join('')}</div>` : ''}
+          </section>
         `;
       }).join('');
     }
-
-    // 2. 10 大模块卡片
-    const visMods = MODULES.filter(m => m.points.some(isPointVisible));
-    $('modulesWrap').innerHTML = visMods.map(mod => {
-      const pts = mod.points.filter(isPointVisible);
-      const ptDone = pts.filter(p => getSt(p.id) === 2).length;
-      const modLeaves = new Set();
-      pts.forEach(p => collectLeaves(p.deps, modLeaves));
-      const leafArr = [...modLeaves];
-      const missLeaves = leafArr.filter(k => getSt(k) < 2).length;
-      const pct = Math.round(((ptDone + (leafArr.length - missLeaves)) / Math.max(1, pts.length + leafArr.length)) * 100);
-      const isOpen = openMods.has(mod.id);
-
-      return `
-        <div class="mod-card">
-          <div class="mod-head" data-act="toggle-mod" data-id="${mod.id}">
-            <div class="row-between">
-              <div class="row-gap">
-                <span class="pill">${mod.group}</span>
-                <strong style="font-size:14.5px">${mod.num}. ${mod.name}</strong>
-              </div>
-              <div class="row-gap">
-                ${missLeaves === 0 ? `<span class="pill ready">底砖全齐</span>` : `<span class="pill roi">差 ${missLeaves} 块底砖</span>`}
-                <span class="muted">${isOpen ? '收起 ▲' : '展开 ▼'}</span>
-              </div>
-            </div>
-            <div class="row-between muted" style="font-size:11.5px">
-              <span>${mod.slot}</span>
-              <span>考点 ${ptDone}/${pts.length} · 综合进度 ${pct}%</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>
-          ${isOpen ? `<div class="mod-body">${pts.map(pt => {
-            const st = getSt(pt.id);
-            const [tTxt, tCls] = tierLabel(pt.tier);
-            const ptLeaves = [...collectLeaves(pt.deps)];
-            const ptMiss = ptLeaves.filter(k => getSt(k) < 2).length;
-            const ptOpen = openPts.has(pt.id);
-            return `
-              <div class="pt-box ${st === 2 ? 'done' : ''}">
-                <div class="row-between">
-                  <div class="row-gap">
-                    <span class="pill ${tCls}">${tTxt}</span>
-                    <strong style="font-size:13.5px">${pt.name}</strong>
-                    ${(st < 2 && ptMiss === 0) ? `<span class="pill ready">底砖全绿·可做真题</span>` : ''}
-                  </div>
-                  <div class="row-gap">
-                    <button class="st-btn st-${st}" data-act="cycle" data-id="${pt.id}">${stLabel(st)}</button>
-                    <button class="copy-btn" data-act="copy-pt" data-id="${pt.id}">复制给AI</button>
-                    <button class="sm ${ptOpen ? 'on' : ''}" data-act="toggle-pt" data-id="${pt.id}">${ptOpen ? '收起底层 ▲' : `剥开看底层(缺${ptMiss}) ▼`}</button>
-                  </div>
-                </div>
-                <div class="tip-line"><b>考法真相：</b>${pt.tip}</div>
-                ${ptOpen ? renderNodeTree(pt.deps, usage, 1) : ''}
-              </div>
-            `;
-          }).join('')}</div>` : ''}
-        </div>
-      `;
-    }).join('');
-
-    // 3. 分页 2：全站共享底砖库
-    const sortedBricks = Object.keys(NODES)
-      .filter(k => !NODES[k].deps || !NODES[k].deps.length)
-      .sort((a, b) => (usage[b] - usage[a]) || (getSt(a) - getSt(b)));
-    $('allBricksWrap').innerHTML = sortedBricks.map(id => {
-      const n = NODES[id], st = getSt(id);
-      return `
-        <div class="node-box leaf ${st === 2 ? 'is-done' : ''}">
-          <div class="row-between">
-            <div class="row-gap">
-              <span class="pill roi">管着 ${usage[id]} 个考点</span>
-              <strong style="font-size:13px">${n.name}</strong>
-            </div>
-            <div class="row-gap">
-              <button class="st-btn st-${st}" data-act="cycle" data-id="${id}">${stLabel(st)}</button>
-              <button class="copy-btn" data-act="copy-node" data-id="${id}">复制给AI</button>
-            </div>
-          </div>
-          <div class="scope-txt">${n.scope}</div>
-        </div>
-      `;
-    }).join('');
   }
 
-  /* ==================== 5. 事件绑定 ==================== */
+  function renderBricksTab(unlockMap) {
+    const list = ALL_IDS
+      .map(id => GRAPH[id])
+      .filter(nd => store.brickFilter === 'brick' ? nd.kind === 'brick' : (nd.kind === 'brick' || (nd.kind === 'hub' && isExamNodeVisible(nd))))
+      .sort((a, b) => (unlockMap[b.id].length - unlockMap[a.id].length) || (getSt(a.id) - getSt(b.id)));
+    $('bricksListWrap').innerHTML = list.map(nd => renderMainNodeCard(nd, unlockMap, 'bricktab', true)).join('');
+  }
+
+  function renderSandboxTab() {
+    const est = estimateCurrentScores();
+    $('sandboxMeterWrap').innerHTML = `
+      <div class="metric-tile">
+        <div class="muted">当前稳拿分</div>
+        <div class="metric-val">${est.solid}</div>
+        <div class="muted" style="font-size:11px">仅计 🟢 已稳拿</div>
+      </div>
+      <div class="metric-tile">
+        <div class="muted">考场潜力分</div>
+        <div class="metric-val">${est.potential}</div>
+        <div class="muted" style="font-size:11px">含 🟡 折算+保底策略</div>
+      </div>
+      <div class="metric-tile">
+        <div class="muted">当前档位上限</div>
+        <div class="metric-val">${est.ceiling}</div>
+        <div class="muted" style="font-size:11px">${store.tier === 'all' ? '全卷满分' : '砍掉压轴净盘'}</div>
+      </div>
+    `;
+
+    $('examSlotsWrap').innerHTML = SANDBOX_SLOTS.map(s => `
+      <div class="sandbox-row">
+        <div class="row-between">
+          <strong>${esc(s.q)}</strong>
+          <span class="pill ${s.tag}">${esc(s.tagTxt)}</span>
+        </div>
+        <div class="muted" style="color:var(--ink-2)">${esc(s.rule)}</div>
+      </div>
+    `).join('');
+
+    $('realPapersHistoryWrap').innerHTML = REAL_PAPERS_HISTORY.map(h => `
+      <div class="sandbox-row">
+        <strong>${esc(h.yr)}</strong>
+        <div class="muted" style="color:var(--ink-2)">${esc(h.note)}</div>
+        <div style="font-size:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 8px;margin-top:2px">${esc(h.bigs)}</div>
+      </div>
+    `).join('');
+  }
+
+  function refreshPasscodePreview() {
+    const code = encodePasscode();
+    const box = $('passcodeBox');
+    if (box && !box.dataset.userEditing) box.value = code;
+    const learnedCnt = Object.keys(store.nodes).length;
+    const lastStr = store.lastBackupAt ? new Date(store.lastBackupAt).toLocaleString('zh-CN', { hour12: false }) : '尚未手动复制备份';
+    $('backupMetaNote').textContent = `当前已记录 ${learnedCnt} 个学习节点状态 · 上次手动备份：${lastStr}`;
+    if ($('customAiPrefInput')) $('customAiPrefInput').value = store.aiPref || '';
+  }
+
+  function renderAll() {
+    applyTheme();
+    const unlockMap = computeUnlockMap(store.tier);
+    renderHeaderAndAlerts(unlockMap);
+    renderNextCommandCard(unlockMap);
+    renderMapContent(unlockMap);
+    renderBricksTab(unlockMap);
+    renderSandboxTab();
+    if (activeTab === 'backup') refreshPasscodePreview();
+  }
+
+  /* ==================== 12. 全局事件委托与存档恢复绑定 ==================== */
   document.addEventListener('click', e => {
-    const btn = e.target.closest('[data-act]');
-    if (!btn) return;
-    const act = btn.dataset.act, id = btn.dataset.id;
-    if (act === 'cycle') { cycleStatus(id); return; }
-    if (act === 'toggle-mod') { openMods.has(id) ? openMods.delete(id) : openMods.add(id); renderAll(); return; }
-    if (act === 'toggle-pt')  { openPts.has(id)  ? openPts.delete(id)  : openPts.add(id);  renderAll(); return; }
-    if (act === 'toggle-node'){ openNodes.has(id)? openNodes.delete(id): openNodes.add(id);renderAll(); return; }
-    if (act === 'copy-node')  { const n = NODES[id]; if (n) copyPromptFor(n.name, n.scope, false); return; }
-    if (act === 'copy-pt') {
-      const pt = MODULES.flatMap(m => m.points).find(p => p.id === id);
-      if (pt) copyPromptFor(pt.name, pt.tip, true);
+    const sheetBtn = e.target.closest('[data-sheet-act]');
+    if (sheetBtn) {
+      const act = sheetBtn.dataset.sheetAct;
+      const id = sheetBtn.dataset.id;
+      if (act === 'close') { closeSheet(); return; }
+      if (act === 'to-green') { setNodeStatus(id, 2, false); closeSheet(); toast('🟢 已点亮真题稳拿，全站关联模块已同步更新！'); return; }
+      if (act === 'refresh-green') { setNodeStatus(id, 2, true); closeSheet(); toast('✨ 保鲜打卡成功，下次抽查周期已自动延长！'); return; }
+      if (act === 'to-yellow') { setNodeStatus(id, 1, false); closeSheet(); toast('已退回 🟡刚听懂，可剥开底层查漏'); return; }
+      if (act === 'to-red') { setNodeStatus(id, 0, false); closeSheet(); toast('已重置为 🔴未攻克'); return; }
+      if (act === 'copy-test') { copyText(buildAiPrompt(id, 'test'), '📝 已复制【盲测考我令】，快去外部AI脱稿验货！'); closeSheet(); return; }
+      if (act === 'copy-review') { copyText(buildAiPrompt(id, 'review'), '🔄 已复制【5分钟回炉令】，去外部AI做1题保鲜！'); closeSheet(); return; }
+      if (act === 'custom-copy') {
+        const mode = sheetBtn.dataset.mode || 'teach';
+        const extra = $('sheetCustomAsk')?.value || '';
+        copyText(buildAiPrompt(id, mode, extra), '🤖 已复制定制AI指令，切去外部AI粘贴即可！');
+        closeSheet();
+        return;
+      }
+    }
+
+    if (e.target === $('sheetMask')) { closeSheet(); return; }
+
+    const navBtn = e.target.closest('.nav-tab');
+    if (navBtn) { switchTab(navBtn.dataset.tab); return; }
+
+    const tierBtn = e.target.closest('[data-tier]');
+    if (tierBtn) { store.tier = tierBtn.dataset.tier; persistStore(false); renderAll(); return; }
+
+    const modeBtn = e.target.closest('[data-mapmode]');
+    if (modeBtn) { store.mapMode = modeBtn.dataset.mapmode; persistStore(false); renderAll(); return; }
+
+    const bfBtn = e.target.closest('[data-brickfilter]');
+    if (bfBtn) { store.brickFilter = bfBtn.dataset.brickfilter; persistStore(false); renderAll(); return; }
+
+    const actEl = e.target.closest('[data-act]');
+    if (!actEl) return;
+    const act = actEl.dataset.act;
+    const id = actEl.dataset.id;
+    const key = actEl.dataset.key;
+
+    if (act === 'status') { handleStatusClick(id); return; }
+    if (act === 'toggle-group') { openGroups.has(key) ? openGroups.delete(key) : openGroups.add(key); renderAll(); return; }
+    if (act === 'toggle-peel') { openPeels.has(key) ? openPeels.delete(key) : openPeels.add(key); renderAll(); return; }
+    if (act === 'toggle-aid') { openAids.has(key) ? openAids.delete(key) : openAids.add(key); renderAll(); return; }
+    if (act === 'toggle-unlock') { openUnlocks.has(key) ? openUnlocks.delete(key) : openUnlocks.add(key); renderAll(); return; }
+    if (act === 'toggle-alt-cmd') { showAltCampaigns = !showAltCampaigns; renderAll(); return; }
+    if (act === 'jump') { jumpToNode(id); return; }
+    if (act === 'open-ai-cabin') { openAiCustomSheet(id); return; }
+    if (act === 'copy-ai') {
+      const mode = actEl.dataset.mode || 'teach';
+      const label = mode === 'test' ? '📝 已复制【盲测考我令】' : (mode === 'review' ? '🔄 已复制【5分钟回炉令】' : '📖 已复制【从零教我令】（已锁死防超纲边界）');
+      copyText(buildAiPrompt(id, mode), `${label}，直接去外部AI粘贴`);
+      return;
+    }
+    if (act === 'copy-aid') {
+      const nd = GRAPH[id];
+      const item = nd?.aid?.[Number(actEl.dataset.idx)];
+      if (nd && item) copyText(buildAidMicroPrompt(nd.name, item), `🩹 已复制「${item.title}」微补漏指令，去AI花3分钟补完`);
+      return;
+    }
+    if (act === 'quick-copy-code') {
+      const code = encodePasscode();
+      store.lastBackupAt = Date.now();
+      store.changesSinceBackup = 0;
+      persistStore(false);
+      copyText(code, '🔐 已复制存档口令！快粘贴到微信文件传输助手或手机备忘录');
+      renderAll();
     }
   });
 
-  document.querySelectorAll('.tier-btn').forEach(b => b.addEventListener('click', () => {
-    activeTier = b.dataset.tier;
-    document.querySelectorAll('.tier-btn').forEach(x => x.classList.toggle('on', x === b));
-    renderAll();
-  }));
-
-  document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn').forEach(x => x.classList.toggle('cur', x === b));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('show', p.id === 'tab-' + b.dataset.tab));
-  }));
-
-  $('exportBtn').addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.download = `math-map-backup-${new Date().toISOString().slice(0,10)}.json`;
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: 'v0.1', state }, null, 2)], { type: 'application/json' }));
-    a.click(); toast('已导出进度备份');
+  $('themeToggleBtn').addEventListener('click', () => {
+    store.theme = store.theme === 'dark' ? 'light' : 'dark';
+    persistStore(false);
+    applyTheme();
   });
-  $('importBtn').addEventListener('click', () => $('importFile').click());
-  $('importFile').addEventListener('change', async e => {
-    const f = e.target.files[0]; if (!f) return;
+
+  $('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value || '';
+    renderMapContent(computeUnlockMap(store.tier));
+  });
+
+  $('passcodeBox').addEventListener('focus', () => { $('passcodeBox').dataset.userEditing = '1'; });
+  $('passcodeBox').addEventListener('blur', () => { delete $('passcodeBox').dataset.userEditing; });
+
+  $('copyPasscodeBtn').addEventListener('click', () => {
+    const code = encodePasscode();
+    delete $('passcodeBox').dataset.userEditing;
+    $('passcodeBox').value = code;
+    store.lastBackupAt = Date.now();
+    store.changesSinceBackup = 0;
+    persistStore(false);
+    copyText(code, '🔐 存档口令已复制！发到微信或备忘录即可永久防丢');
+    renderAll();
+  });
+
+  $('restorePasscodeBtn').addEventListener('click', () => {
+    const val = $('passcodeBox').value.trim();
+    if (!val) { toast('请先把备份的 XI-V1-... 口令粘贴进输入框'); return; }
     try {
-      const d = JSON.parse(await f.text());
-      if (d && d.state && typeof d.state === 'object') { state = d.state; saveState(); renderAll(); toast('进度已恢复'); }
-      else toast('备份文件格式不对');
-    } catch { toast('读取备份失败'); }
+      const parsed = decodePasscode(val);
+      store.tier = parsed.tier;
+      store.nodes = parsed.nodes;
+      store.lastBackupAt = Date.now();
+      store.changesSinceBackup = 0;
+      persistStore(false);
+      renderAll();
+      toast(`🎉 恢复成功！已找回 ${Object.keys(parsed.nodes).length} 个节点的进度与保鲜记录`);
+    } catch (err) {
+      toast('恢复失败：' + (err.message || '口令格式有误'));
+    }
+  });
+
+  $('copyUrlSaveBtn').addEventListener('click', () => {
+    const code = encodePasscode();
+    const baseUrl = location.href.split('#')[0];
+    const urlWithSave = `${baseUrl}#save=${code}`;
+    store.lastBackupAt = Date.now();
+    store.changesSinceBackup = 0;
+    persistStore(false);
+    copyText(urlWithSave, '🔗 已复制带进度的专属网址，可存为手机浏览器书签！');
+    renderAll();
+  });
+
+  $('exportJsonBtn').addEventListener('click', () => {
+    store.lastBackupAt = Date.now();
+    store.changesSinceBackup = 0;
+    persistStore(false);
+    const blob = new Blob([JSON.stringify({ app: '希的高考数学上帝视角', version: 'V1', exportedAt: new Date().toISOString(), passcode: encodePasscode(), store }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.download = `希的高考数学上帝视角-V1存档-${new Date().toISOString().slice(0, 10)}.json`;
+    a.href = URL.createObjectURL(blob);
+    a.click();
+    renderAll();
+    toast('📄 已导出 JSON 备份文件');
+  });
+
+  $('importJsonBtn').addEventListener('click', () => $('importFileInput').click());
+  $('importFileInput').addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const txt = await file.text();
+      const obj = JSON.parse(txt);
+      if (obj && obj.store) {
+        store = sanitizeStore(obj.store);
+      } else if (obj && obj.state && typeof obj.state === 'object') {
+        // 兼容旧版 v0.1 JSON 备份文件直接导入！
+        localStorage.setItem('math_map_concept_v01', JSON.stringify(obj.state));
+        const mig = migrateLegacyV01();
+        if (mig) store = mig;
+      } else {
+        throw new Error('bad json');
+      }
+      store.lastBackupAt = Date.now();
+      store.changesSinceBackup = 0;
+      persistStore(false);
+      renderAll();
+      toast('🎉 JSON 备份文件恢复成功！');
+    } catch {
+      toast('读取备份文件失败，请检查文件是否正确');
+    }
     e.target.value = '';
   });
-  $('resetBtn').addEventListener('click', () => {
-    if (!confirm('确定清空所有红/黄/绿灯进度？')) return;
-    state = {}; saveState(); renderAll(); toast('已清空全部进度');
+
+  $('resetAllBtn').addEventListener('click', () => {
+    if (!confirm('确定要清空所有红/黄/绿灯学习记录吗？（建议清空前先复制一行存档口令留底）')) return;
+    const keepTheme = store.theme;
+    const keepPref = store.aiPref;
+    store = defaultStore();
+    store.theme = keepTheme;
+    store.aiPref = keepPref;
+    persistStore(false);
+    renderAll();
+    toast('已清空全部进度');
   });
 
-  renderAll();
+  $('customAiPrefInput').addEventListener('change', e => {
+    store.aiPref = e.target.value.trim().slice(0, 200);
+    persistStore(false);
+    toast('已保存你的外部 AI 讲解偏好');
+  });
+
+  /* ==================== 13. 启动自检：IndexedDB 自愈 & URL 书签口令检测 ==================== */
+  (async function boot() {
+    renderAll();
+
+    // 若 LocalStorage 为空但 IndexedDB 里有镜像，自动无感自愈找回！
+    if (Object.keys(store.nodes).length === 0) {
+      const idbData = await idbLoad();
+      if (idbData && idbData.nodes && Object.keys(idbData.nodes).length > 0) {
+        store = sanitizeStore(idbData);
+        persistStore(false);
+        renderAll();
+        toast('🛡️ 已从浏览器底层持久化仓库自动找回你的学习进度！');
+      }
+    }
+
+    // 若通过带 #save=XI-V1-... 的书签链接打开，提示一键恢复
+    if (location.hash && location.hash.startsWith('#save=XI-V1-')) {
+      try {
+        const code = location.hash.slice(6);
+        const parsed = decodePasscode(code);
+        const incomingCnt = Object.keys(parsed.nodes).length;
+        const currentCnt = Object.keys(store.nodes).length;
+        if (incomingCnt > 0 && (currentCnt === 0 || confirm(`检测到书签链接中含有 ${incomingCnt} 个节点的存档进度，是否用书签进度覆盖当前进度？`))) {
+          store.tier = parsed.tier;
+          store.nodes = parsed.nodes;
+          persistStore(false);
+          renderAll();
+          toast(`🔗 已从专属书签恢复 ${incomingCnt} 个节点进度`);
+        }
+        history.replaceState(null, '', location.pathname + location.search);
+      } catch {}
+    }
+  })();
 })();
 </script>
 </body>
